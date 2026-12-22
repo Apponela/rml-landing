@@ -158,12 +158,29 @@ button, select { font: inherit; }
 .button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.38) 50%, transparent 60%); transform: translateX(-130%); transition: transform .65s ease; pointer-events: none; }
 .button:hover::after { transform: translateX(130%); }
 
-/* ---- command ticker ---- */
-.ticker { overflow: hidden; padding: 15px 0; border-block: 1px solid rgba(180,196,225,.09); background: #070b16; }
-.ticker-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker-group { display: flex; gap: 52px; padding-right: 52px; white-space: nowrap; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; color: #8fd16a; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+/* ---- download cards (rml / rmlib) ---- */
+.download-grid { margin-top: 38px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.dl-card { padding: 28px; border: 1px solid rgba(178,199,227,.14); border-radius: 20px; background: linear-gradient(145deg, rgba(24,36,63,.62), rgba(10,16,31,.75)); box-shadow: 0 18px 45px rgba(0,0,0,.18); transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.dl-card:hover { transform: translateY(-5px); border-color: rgba(124,240,96,.45); box-shadow: 0 24px 55px rgba(0,0,0,.32), 0 0 26px rgba(70,239,32,.10); }
+.dl-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dl-name { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 23px; font-weight: 800; letter-spacing: -.02em; }
+.dl-version { padding: 5px 12px; border: 1px solid rgba(160,238,113,.4); border-radius: 999px; background: rgba(70,239,32,.12); color: #a8f57e; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.dl-card p { margin: 16px 0 0; color: #aeb8cc; font-size: 15px; line-height: 1.65; }
+.dl-meta { margin-top: 10px; color: #8d9ab2; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+.dl-card .button { width: 100%; min-height: 58px; margin-top: 22px; font-size: 17px; }
+.dl-assets { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.dl-card-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 18px; font-size: 13.5px; font-weight: 700; }
+.dl-card-links a { color: #b5c0d3; transition: color .2s ease; }
+.dl-card-links a:hover { color: #9bf16b; }
+@media (max-width: 850px) { .download-grid { grid-template-columns: 1fr; } }
+
+/* ---- bolder typography ---- */
+body { font-weight: 500; }
+.nav-link, .language-select select, .site-footer { font-weight: 600; }
+.content-section h2 { font-weight: 800; }
+.section-lead, .feature-card p, .step-card p, .command-card p, .dl-card p, .download-note, .footer-links a { font-weight: 600; }
+.badge, .feature-code, .dl-meta, .code-block { font-weight: 700; }
+.terminal-body { font-weight: 600; }
 
 /* ---- scroll reveal ---- */
 [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0s); }

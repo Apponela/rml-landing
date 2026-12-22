@@ -58,7 +58,7 @@
         <img class="hero-logo" src="assets/logo-lockup.png" alt="RML — Rust Minecraft Launcher">
         <p class="hero-subtitle" data-i18n="heroSubtitle">Универсальный лаунчер для Minecraft</p>
         <div class="hero-badges" aria-hidden="true">
-          <span class="badge">v0.16.0</span>
+          <span class="badge" id="release-version">v0.16.0</span>
           <span class="badge">Windows / Linux</span>
           <span class="badge">CLI · Rust</span>
           <span class="badge">MIT</span>
@@ -78,13 +78,6 @@
       <a class="scroll-cue" href="#features" aria-label="Прокрутить вниз"><span class="mouse"><i></i></span><span class="scroll-chevron"></span></a>
       <div class="hero-vignette"></div>
     </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span class="ticker-group"><span>rml init</span><span>rml versions install 1.21.1</span><span>rml run 1.21.1 --ram 8G</span><span>rml modrinth search sodium -t mod</span><span>rml login ms --save</span><span>rml resman mods list</span><span>rml java list</span><span>rml verify 1.21.1 --repair</span></span>
-        <span class="ticker-group"><span>rml init</span><span>rml versions install 1.21.1</span><span>rml run 1.21.1 --ram 8G</span><span>rml modrinth search sodium -t mod</span><span>rml login ms --save</span><span>rml resman mods list</span><span>rml java list</span><span>rml verify 1.21.1 --repair</span></span>
-      </div>
-    </div>
 
     <section class="content-section features-section" id="features">
       <div class="section-inner">
@@ -133,18 +126,42 @@
     </section>
 
     <section class="content-section download-section" id="download">
-      <div class="section-inner download-panel" data-reveal>
-        <div>
-          <p class="eyebrow" data-i18n="downloadEyebrow">RML / ЗАГРУЗКА</p>
-          <h2 data-i18n="downloadTitle">Готов начать?</h2>
-          <p class="section-lead" data-i18n="downloadLead">Открой страницу проекта, чтобы найти актуальную сборку.</p>
-          <div class="download-links">
-            <a class="dl-link" href="https://github.com/musdev13/rml/releases/download/v0.16.0-0.16.0-0.8.0/rml" target="_blank" rel="noreferrer"><span data-i18n="dlLinux">Linux-бинарь</span> ↓</a>
-            <a class="dl-link" href="https://github.com/musdev13/rml/releases/download/v0.16.0-0.16.0-0.8.0/rml.exe" target="_blank" rel="noreferrer"><span data-i18n="dlWindows">Windows .exe</span> ↓</a>
-          </div>
-          <p class="download-note" data-i18n="downloadNote">Нужна JRE/JDK подходящей версии. macOS: сборка из исходников — cargo build --release.</p>
+      <div class="section-inner">
+        <p class="eyebrow" data-reveal data-i18n="downloadEyebrow">RML / ЗАГРУЗКА</p>
+        <h2 data-reveal style="--d:.08s" data-i18n="downloadTitle">Готов начать?</h2>
+        <p class="section-lead" data-reveal style="--d:.16s" data-i18n="downloadLead">Скачай лаунчер или библиотеку — версии и ссылки подтягиваются из GitHub API с последнего релиза.</p>
+        <div class="download-grid">
+          <article class="dl-card" data-reveal>
+            <div class="dl-card-head"><span class="dl-name">rml</span><span class="dl-version" id="rml-version">v0.16.0</span></div>
+            <p data-i18n="rmlCardDesc">CLI-лаунчер для Minecraft: готовые бинари для Windows и Linux, исходный код и документация.</p>
+            <div class="dl-meta" id="rml-release-meta">v0.16.0 (rmlib: 0.16.0) (musutils: 0.8.0)</div>
+            <a class="button button-primary" id="rml-download-btn" href="https://github.com/musdev13/rml/releases/latest" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg><span data-i18n="downloadRml">Скачать RML</span></a>
+            <div class="dl-assets">
+              <a class="dl-link" id="dl-rml-linux" href="https://github.com/musdev13/rml/releases/download/v0.16.0-0.16.0-0.8.0/rml" target="_blank" rel="noreferrer"><span data-i18n="dlLinux">Linux-бинарь</span> <span id="dl-rml-linux-size">· 16.2 MB</span> ↓</a>
+              <a class="dl-link" id="dl-rml-windows" href="https://github.com/musdev13/rml/releases/download/v0.16.0-0.16.0-0.8.0/rml.exe" target="_blank" rel="noreferrer"><span data-i18n="dlWindows">Windows .exe</span> <span id="dl-rml-windows-size">· 22.1 MB</span> ↓</a>
+            </div>
+            <nav class="dl-card-links" aria-label="RML links">
+              <a href="https://github.com/musdev13/rml" target="_blank" rel="noreferrer" data-i18n="repoLink">Репозиторий</a>
+              <a id="rml-releases-link" href="https://github.com/musdev13/rml/releases" target="_blank" rel="noreferrer" data-i18n="allReleases">Все релизы</a>
+            </nav>
+          </article>
+          <article class="dl-card" data-reveal style="--d:.12s">
+            <div class="dl-card-head"><span class="dl-name">rmlib</span><span class="dl-version" id="rmlib-version">v0.16.0</span></div>
+            <p data-i18n="rmlibCardDesc">Библиотека с логикой лаунчера на Rust — на ней построен сам rml. Для Linux: librmlib.so и заголовочный файл.</p>
+            <div class="dl-meta" id="rmlib-release-meta">v0.16.0 (musutils: 0.8.0)</div>
+            <a class="button button-secondary" id="rmlib-download-btn" href="https://github.com/musdev13/rmlib/releases/latest" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg><span data-i18n="downloadRmlib">Скачать rmlib</span></a>
+            <div class="dl-assets">
+              <a class="dl-link" id="dl-rmlib-so" href="https://github.com/musdev13/rmlib/releases/download/v0.16.0-0.8.0/librmlib.so" target="_blank" rel="noreferrer">librmlib.so <span id="dl-rmlib-so-size">· 14.2 MB</span> ↓</a>
+              <a class="dl-link" id="dl-rmlib-h" href="https://github.com/musdev13/rmlib/releases/download/v0.16.0-0.8.0/rmlib.h" target="_blank" rel="noreferrer">rmlib.h <span id="dl-rmlib-h-size">· 10 KB</span> ↓</a>
+            </div>
+            <nav class="dl-card-links" aria-label="rmlib links">
+              <a href="https://github.com/musdev13/rmlib" target="_blank" rel="noreferrer" data-i18n="repoLink">Репозиторий</a>
+              <a id="rmlib-releases-link" href="https://github.com/musdev13/rmlib/releases" target="_blank" rel="noreferrer" data-i18n="allReleases">Все релизы</a>
+              <a href="https://musdev13.github.io/rmlib/" target="_blank" rel="noreferrer" data-i18n="navDocs">Документация</a>
+            </nav>
+          </article>
         </div>
-        <a class="button button-primary" href="https://github.com/musdev13/rml/releases/latest" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg><span data-i18n="downloadRml">Скачать RML</span></a>
+        <p class="download-note" data-reveal data-i18n="downloadNote">Нужна JRE/JDK подходящей версии. macOS: сборка из исходников — cargo build --release.</p>
       </div>
     </section>
 

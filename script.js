@@ -9,9 +9,12 @@ const translations = {
     feat4Title: "Ресурсы под контролем", feat4Text: "Список модов и ресурспаков, enable/disable, lock-снапшоты хешей SHA-1.",
     feat5Title: "Java подберётся сама", feat5Text: "Нужная версия Java ставится при установке игры, рантаймы видны в одном списке.",
     feat6Title: "Лёгкий и открытый", feat6Text: "CLI на Rust поверх библиотеки rmlib, лицензия MIT, разработка — на GitHub.",
-    downloadEyebrow: "RML / ЗАГРУЗКА", downloadTitle: "Готов начать?", downloadLead: "Открой страницу проекта, чтобы найти актуальную сборку.",
+    downloadEyebrow: "RML / ЗАГРУЗКА", downloadTitle: "Готов начать?", downloadLead: "Скачай лаунчер или библиотеку — версии и ссылки подтягиваются из GitHub API с последнего релиза.",
     dlLinux: "Linux-бинарь", dlWindows: "Windows .exe",
     downloadNote: "Нужна JRE/JDK подходящей версии. macOS: сборка из исходников — cargo build --release.",
+    rmlCardDesc: "CLI-лаунчер для Minecraft: готовые бинари для Windows и Linux, исходный код и документация.",
+    rmlibCardDesc: "Библиотека с логикой лаунчера на Rust — на ней построен сам rml. Для Linux: librmlib.so и заголовочный файл.",
+    downloadRmlib: "Скачать rmlib", repoLink: "Репозиторий", allReleases: "Все релизы",
     docsEyebrow: "RML / ДОКУМЕНТАЦИЯ", docsTitle: "Быстрый старт и документация", docsLead: "От установки до запуска с модами — по официальной документации RML.",
     openDocs: "Вся документация", copyBtn: "Копировать", copyDone: "Скопировано ✓",
     step1Title: "Скачай бинарь", step1Text: "Готовая сборка для Windows и Linux лежит в Releases; для macOS — сборка из исходников. Нужна JRE/JDK.",
@@ -46,9 +49,12 @@ const translations = {
     feat4Title: "Resources under control", feat4Text: "List mods and resource packs, enable/disable them, snapshot SHA-1 locks of what's installed.",
     feat5Title: "Java picks itself", feat5Text: "The Java version your game needs is installed with the game; list all runtimes in one place.",
     feat6Title: "Lightweight & open", feat6Text: "A Rust CLI built on the rmlib library, MIT licensed, developed openly on GitHub.",
-    downloadEyebrow: "RML / DOWNLOAD", downloadTitle: "Ready to get started?", downloadLead: "Open the project page to find the latest build.",
+    downloadEyebrow: "RML / DOWNLOAD", downloadTitle: "Ready to get started?", downloadLead: "Download the launcher or the library — versions and links are fetched live from the GitHub API latest release.",
     dlLinux: "Linux binary", dlWindows: "Windows .exe",
     downloadNote: "Requires a suitable JRE/JDK. macOS: build from source with cargo build --release.",
+    rmlCardDesc: "The Minecraft CLI launcher: pre-built binaries for Windows and Linux, source code and documentation.",
+    rmlibCardDesc: "The Rust library with the launcher logic that rml itself is built on. For Linux: librmlib.so and the header file.",
+    downloadRmlib: "Download rmlib", repoLink: "Repository", allReleases: "All releases",
     docsEyebrow: "RML / DOCUMENTATION", docsTitle: "Quick start & documentation", docsLead: "From installation to launching with mods — following the official RML documentation.",
     openDocs: "Full documentation", copyBtn: "Copy", copyDone: "Copied ✓",
     step1Title: "Download the binary", step1Text: "Pre-built binaries for Windows and Linux are in Releases; macOS builds from source. A JRE/JDK is required.",
@@ -83,6 +89,55 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 let currentLang = "ru";
+
+/* GitHub API: latest rml / rmlib release info (hardcoded defaults stay if fetch fails) */
+const releaseState = { rml: null, rmlib: null };
+function shortVersion(tag) { return (tag || "").split("-")[0]; }
+function formatReleaseDate(iso) {
+  try {
+    return new Date(iso).toLocaleDateString(currentLang === "ru" ? "ru-RU" : "en-US", { day: "numeric", month: "short", year: "numeric" });
+  } catch (e) { return ""; }
+}
+function formatSize(bytes) {
+  if (!bytes && bytes !== 0) return "";
+  return bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+function applyAssetLink(linkId, sizeId, asset) {
+  if (!asset) return;
+  const link = document.querySelector(linkId);
+  if (link) link.href = asset.browser_download_url;
+  const size = document.querySelector(sizeId);
+  if (size) size.textContent = `· ${formatSize(asset.size)}`;
+}
+function renderReleaseMetas() {
+  const rml = releaseState.rml;
+  if (rml) {
+    const version = document.querySelector("#rml-version");
+    if (version) version.textContent = shortVersion(rml.tag_name);
+    const heroVersion = document.querySelector("#release-version");
+    if (heroVersion) heroVersion.textContent = shortVersion(rml.tag_name);
+    const meta = document.querySelector("#rml-release-meta");
+    if (meta) meta.textContent = `${rml.name} · ${formatReleaseDate(rml.published_at)}`;
+    const btn = document.querySelector("#rml-download-btn");
+    if (btn) btn.href = rml.html_url;
+    const byName = (name) => (rml.assets || []).find((a) => a.name === name);
+    applyAssetLink("#dl-rml-linux", "#dl-rml-linux-size", byName("rml"));
+    applyAssetLink("#dl-rml-windows", "#dl-rml-windows-size", byName("rml.exe"));
+  }
+  const rmlib = releaseState.rmlib;
+  if (rmlib) {
+    const version = document.querySelector("#rmlib-version");
+    if (version) version.textContent = shortVersion(rmlib.tag_name);
+    const meta = document.querySelector("#rmlib-release-meta");
+    if (meta) meta.textContent = `${rmlib.name} · ${formatReleaseDate(rmlib.published_at)}`;
+    const btn = document.querySelector("#rmlib-download-btn");
+    if (btn) btn.href = rmlib.html_url;
+    const byName = (name) => (rmlib.assets || []).find((a) => a.name === name);
+    applyAssetLink("#dl-rmlib-so", "#dl-rmlib-so-size", byName("librmlib.so"));
+    applyAssetLink("#dl-rmlib-h", "#dl-rmlib-h-size", byName("rmlib.h"));
+  }
+}
+
 function setLanguage(language) {
   currentLang = translations[language] ? language : "ru";
   const dict = translations[currentLang];
@@ -92,6 +147,7 @@ function setLanguage(language) {
     if (dict[key]) element.textContent = dict[key];
   });
   languageSelect.value = currentLang;
+  renderReleaseMetas();
   try { localStorage.setItem("rml-lang", currentLang); } catch (e) { /* private mode */ }
 }
 
@@ -183,6 +239,20 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     setTimeout(() => { button.textContent = original; }, 1600);
   });
 });
+
+/* fetch latest releases from the GitHub API */
+async function loadLatestRelease(repo, key) {
+  try {
+    const resp = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+      headers: { "Accept": "application/vnd.github+json" }
+    });
+    if (!resp.ok) return;
+    releaseState[key] = await resp.json();
+    renderReleaseMetas();
+  } catch (e) { /* offline / rate-limited: hardcoded defaults stay */ }
+}
+loadLatestRelease("musdev13/rml", "rml");
+loadLatestRelease("musdev13/rmlib", "rmlib");
 
 /* typing terminal */
 const cmdEls = [...document.querySelectorAll(".term-line .cmd")];
