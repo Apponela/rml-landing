@@ -138,6 +138,21 @@ function renderReleaseMetas() {
   }
 }
 
+/* GitHub API: repo stats (stars / forks / updated), rendered under each card meta */
+const repoState = { rml: null, rmlib: null };
+function renderRepoStats() {
+  const rml = repoState.rml;
+  if (rml) {
+    const el = document.querySelector("#rml-repo-stats");
+    if (el) el.textContent = `★ ${rml.stargazers_count} · ⑂ ${rml.forks_count} · ${formatReleaseDate(rml.updated_at)}`;
+  }
+  const rmlib = repoState.rmlib;
+  if (rmlib) {
+    const el = document.querySelector("#rmlib-repo-stats");
+    if (el) el.textContent = `★ ${rmlib.stargazers_count} · ⑂ ${rmlib.forks_count} · ${formatReleaseDate(rmlib.updated_at)}`;
+  }
+}
+
 function setLanguage(language) {
   currentLang = translations[language] ? language : "ru";
   const dict = translations[currentLang];
@@ -148,6 +163,7 @@ function setLanguage(language) {
   });
   languageSelect.value = currentLang;
   renderReleaseMetas();
+  renderRepoStats();
   try { localStorage.setItem("rml-lang", currentLang); } catch (e) { /* private mode */ }
 }
 
@@ -253,6 +269,19 @@ async function loadLatestRelease(repo, key) {
 }
 loadLatestRelease("musdev13/rml", "rml");
 loadLatestRelease("musdev13/rmlib", "rmlib");
+
+async function loadRepoStats(repo, key) {
+  try {
+    const resp = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers: { "Accept": "application/vnd.github+json" }
+    });
+    if (!resp.ok) return;
+    repoState[key] = await resp.json();
+    renderRepoStats();
+  } catch (e) { /* offline / rate-limited: hardcoded defaults stay */ }
+}
+loadRepoStats("musdev13/rml", "rml");
+loadRepoStats("musdev13/rmlib", "rmlib");
 
 /* typing terminal */
 const cmdEls = [...document.querySelectorAll(".term-line .cmd")];
