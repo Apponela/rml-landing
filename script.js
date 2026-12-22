@@ -1,0 +1,220 @@
+const translations = {
+  ru: {
+    navHome: "Главная", navFeatures: "Возможности", navDownload: "Скачать", navDocs: "Документация", navDevelopment: "Разработка",
+    heroSubtitle: "Универсальный лаунчер для Minecraft", downloadRml: "Скачать RML",
+    featuresEyebrow: "RML / ВОЗМОЖНОСТИ", featuresTitle: "Всё необходимое для запуска Minecraft", featuresLead: "Один лаунчер в терминале — версии, модлоадеры, аккаунты и моды без лишнего шума.",
+    feat1Title: "Игра и модлоадеры", feat1Text: "Vanilla, Fabric и NeoForge: установка и запуск одной командой.",
+    feat2Title: "Аккаунты и профили", feat2Text: "Microsoft по device code и Ely.by; сохранённый профиль подхватывается при запуске.",
+    feat3Title: "Modrinth из CLI", feat3Text: "Поиск и установка модов, модпаков, шейдеров и датапаков — прямо из терминала.",
+    feat4Title: "Ресурсы под контролем", feat4Text: "Список модов и ресурспаков, enable/disable, lock-снапшоты хешей SHA-1.",
+    feat5Title: "Java подберётся сама", feat5Text: "Нужная версия Java ставится при установке игры, рантаймы видны в одном списке.",
+    feat6Title: "Лёгкий и открытый", feat6Text: "CLI на Rust поверх библиотеки rmlib, лицензия MIT, разработка — на GitHub.",
+    downloadEyebrow: "RML / ЗАГРУЗКА", downloadTitle: "Готов начать?", downloadLead: "Открой страницу проекта, чтобы найти актуальную сборку.",
+    dlLinux: "Linux-бинарь", dlWindows: "Windows .exe",
+    downloadNote: "Нужна JRE/JDK подходящей версии. macOS: сборка из исходников — cargo build --release.",
+    docsEyebrow: "RML / ДОКУМЕНТАЦИЯ", docsTitle: "Быстрый старт и документация", docsLead: "От установки до запуска с модами — по официальной документации RML.",
+    openDocs: "Вся документация", copyBtn: "Копировать", copyDone: "Скопировано ✓",
+    step1Title: "Скачай бинарь", step1Text: "Готовая сборка для Windows и Linux лежит в Releases; для macOS — сборка из исходников. Нужна JRE/JDK.",
+    step2Title: "Инициализируй", step2Text: "rml init создаст paths.json и каталоги ~/rml — assets, libs, versions, auth и runtime.",
+    step3Title: "Установи версию", step3Text: "Команда скачает клиент, библиотеки, ассеты и нужную этой версии Java.",
+    step4Title: "Запускайся", step4Text: "Игра стартует одной командой; никнейм, Ely.by, Fabric и память — флагами rml run.",
+    configTitle: "paths.json после rml init",
+    commandsTitle: "Все команды", readDocs: "Читать",
+    cmdInstall: "Готовые бинари Windows/Linux, требования к Java и сборка из исходников.",
+    cmdInit: "Первый запуск: paths.json и каталоги assets, libs, versions, auth, runtime.",
+    cmdVersions: "Список версий Mojang и установка клиента, библиотек, ассетов и Java.",
+    cmdRun: "Запуск игры: RAM, профили, инстансы, Fabric/NeoForge, свои JVM-аргументы.",
+    cmdJava: "Список, установка и ремонт рантаймов Java: Mojang, Adoptium, OpenJDK.",
+    cmdLoginMs: "Вход в Microsoft-аккаунт по device code, сохранение профиля и refresh токена.",
+    cmdLoginEly: "Ely.by: вход по логину или через браузер, патч Authlib, скины и профиль.",
+    cmdFabric: "Список и установка версий Fabric Loader под нужную версию игры.",
+    cmdNeoforge: "Список и установка версий NeoForge под нужную версию игры.",
+    cmdModrinth: "Поиск и установка модов, модпаков, шейдеров и датапаков из каталога Modrinth.",
+    cmdResmanMods: "Список установленных модов, enable/disable/toggle и lock-снапшоты хешей.",
+    cmdResmanPacks: "Управление установленными ресурс-паками: список и переключение состояния.",
+    cmdVerify: "Проверка целостности версии по хешам манифестов и ремонт флагами --repair.",
+    cmdCompletions: "Динамические подсказки для bash, zsh и fish: версии игры и рантаймы Java.",
+    footerReleases: "Релизы", backTop: "Наверх ↑"
+  },
+  en: {
+    navHome: "Home", navFeatures: "Features", navDownload: "Download", navDocs: "Documentation", navDevelopment: "Development",
+    heroSubtitle: "A universal launcher for Minecraft", downloadRml: "Download RML",
+    featuresEyebrow: "RML / FEATURES", featuresTitle: "Everything you need to launch Minecraft", featuresLead: "One launcher in your terminal — versions, modloaders, accounts and mods, zero clutter.",
+    feat1Title: "Game + modloaders in one command", feat1Text: "Vanilla, Fabric and NeoForge: install and launch with a single command.",
+    feat2Title: "Accounts & profiles", feat2Text: "Microsoft via device code and Ely.by; a saved profile is picked up automatically at launch.",
+    feat3Title: "Modrinth from the CLI", feat3Text: "Search and install mods, modpacks, shaders and datapacks — right from your terminal.",
+    feat4Title: "Resources under control", feat4Text: "List mods and resource packs, enable/disable them, snapshot SHA-1 locks of what's installed.",
+    feat5Title: "Java picks itself", feat5Text: "The Java version your game needs is installed with the game; list all runtimes in one place.",
+    feat6Title: "Lightweight & open", feat6Text: "A Rust CLI built on the rmlib library, MIT licensed, developed openly on GitHub.",
+    downloadEyebrow: "RML / DOWNLOAD", downloadTitle: "Ready to get started?", downloadLead: "Open the project page to find the latest build.",
+    dlLinux: "Linux binary", dlWindows: "Windows .exe",
+    downloadNote: "Requires a suitable JRE/JDK. macOS: build from source with cargo build --release.",
+    docsEyebrow: "RML / DOCUMENTATION", docsTitle: "Quick start & documentation", docsLead: "From installation to launching with mods — following the official RML documentation.",
+    openDocs: "Full documentation", copyBtn: "Copy", copyDone: "Copied ✓",
+    step1Title: "Download the binary", step1Text: "Pre-built binaries for Windows and Linux are in Releases; macOS builds from source. A JRE/JDK is required.",
+    step2Title: "Initialize", step2Text: "rml init creates paths.json and the ~/rml directories — assets, libs, versions, auth and runtime.",
+    step3Title: "Install a version", step3Text: "The command downloads the client, libraries, assets and the Java this version needs.",
+    step4Title: "Launch", step4Text: "The game starts with one command; username, Ely.by, Fabric and memory are all rml run flags.",
+    configTitle: "paths.json after rml init",
+    commandsTitle: "All commands", readDocs: "Read",
+    cmdInstall: "Pre-built Windows/Linux binaries, Java requirements and building from source.",
+    cmdInit: "First launch: paths.json and the assets, libs, versions, auth, runtime directories.",
+    cmdVersions: "Browse Mojang versions and install the client, libraries, assets and Java.",
+    cmdRun: "Launch the game: RAM, profiles, instances, Fabric/NeoForge, custom JVM args.",
+    cmdJava: "List, install and repair Java runtimes: Mojang, Adoptium, OpenJDK.",
+    cmdLoginMs: "Sign in to a Microsoft account via device code, save a profile and refresh the token.",
+    cmdLoginEly: "Ely.by: sign in with a login or through the browser, Authlib patch, skins and profiles.",
+    cmdFabric: "List and install Fabric Loader versions for your Minecraft version.",
+    cmdNeoforge: "List and install NeoForge versions for your Minecraft version.",
+    cmdModrinth: "Search and install mods, modpacks, shaders and datapacks from the Modrinth catalog.",
+    cmdResmanMods: "List installed mods, enable/disable/toggle them and snapshot hashes with locks.",
+    cmdResmanPacks: "Manage installed resource packs: list them and toggle their state.",
+    cmdVerify: "Check a version's integrity against manifest hashes and repair it with --repair.",
+    cmdCompletions: "Dynamic completions for bash, zsh and fish: game versions and Java runtimes.",
+    footerReleases: "Releases", backTop: "Back to top ↑"
+  }
+};
+
+const languageSelect = document.querySelector("#language");
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector(".main-nav");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+
+let currentLang = "ru";
+function setLanguage(language) {
+  currentLang = translations[language] ? language : "ru";
+  const dict = translations[currentLang];
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    if (dict[key]) element.textContent = dict[key];
+  });
+  languageSelect.value = currentLang;
+  try { localStorage.setItem("rml-lang", currentLang); } catch (e) { /* private mode */ }
+}
+
+let savedLang = "ru";
+try { savedLang = localStorage.getItem("rml-lang") || "ru"; } catch (e) { /* ignore */ }
+setLanguage(savedLang);
+languageSelect.addEventListener("change", (event) => setLanguage(event.target.value));
+
+menuToggle.addEventListener("click", () => {
+  const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!expanded));
+  menuToggle.setAttribute("aria-label", expanded ? "Открыть меню" : "Закрыть меню");
+  mainNav.classList.toggle("open", !expanded);
+});
+mainNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+  mainNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+}));
+
+const sections = [...document.querySelectorAll("main section[id]")];
+const navLinks = [...document.querySelectorAll(".nav-link")];
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const activeId = entry.target.id;
+      navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`));
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  sections.forEach((section) => observer.observe(section));
+}
+
+/* scroll reveal */
+const revealEls = [...document.querySelectorAll("[data-reveal]")];
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach((el) => revealObserver.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("in-view"));
+}
+
+/* header state, scroll progress, hero parallax */
+const header = document.querySelector(".site-header");
+const hero = document.querySelector(".hero");
+const progress = document.querySelector("#scroll-progress");
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    header.classList.toggle("scrolled", y > 24);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    if (!reducedMotion.matches && y < window.innerHeight) {
+      hero.style.setProperty("--hero-y", `${Math.round(y * 0.18)}px`);
+    }
+    ticking = false;
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* copy buttons */
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const target = document.querySelector(button.dataset.copy);
+    if (!target) return;
+    const text = target.innerText.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    const original = translations[currentLang].copyBtn;
+    button.textContent = translations[currentLang].copyDone;
+    setTimeout(() => { button.textContent = original; }, 1600);
+  });
+});
+
+/* typing terminal */
+const cmdEls = [...document.querySelectorAll(".term-line .cmd")];
+const terminalEl = document.querySelector("#terminal");
+function fillTerminalInstantly() {
+  cmdEls.forEach((el) => { el.textContent = el.dataset.text || ""; });
+}
+async function typeTerminal() {
+  if (reducedMotion.matches) { fillTerminalInstantly(); return; }
+  const caret = document.createElement("span");
+  caret.className = "caret";
+  for (const el of cmdEls) {
+    el.after(caret);
+    const text = el.dataset.text || "";
+    for (let i = 1; i <= text.length; i++) {
+      el.textContent = text.slice(0, i);
+      await new Promise((r) => setTimeout(r, 34));
+    }
+    await new Promise((r) => setTimeout(r, 320));
+  }
+}
+if (terminalEl && cmdEls.length) {
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const termObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        typeTerminal();
+        termObserver.disconnect();
+      }
+    }, { threshold: 0.35 });
+    termObserver.observe(terminalEl);
+  } else {
+    fillTerminalInstantly();
+  }
+  reducedMotion.addEventListener?.("change", (e) => { if (e.matches) fillTerminalInstantly(); });
+}
