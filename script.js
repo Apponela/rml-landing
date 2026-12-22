@@ -37,6 +37,8 @@ const translations = {
     cmdResmanPacks: "Управление установленными ресурс-паками: список и переключение состояния.",
     cmdVerify: "Проверка целостности версии по хешам манифестов и ремонт флагами --repair.",
     cmdCompletions: "Динамические подсказки для bash, zsh и fish: версии игры и рантаймы Java.",
+    noticeTitle: "RML — неофициальная утилита для запуска Minecraft.",
+    noticeText: "Все права на Minecraft и товарные знаки игры принадлежат Mojang Studios и Microsoft. RML не связан с этими компаниями и не одобрен ими.",
     footerReleases: "Релизы", backTop: "Наверх ↑"
   },
   en: {
@@ -77,6 +79,8 @@ const translations = {
     cmdResmanPacks: "Manage installed resource packs: list them and toggle their state.",
     cmdVerify: "Check a version's integrity against manifest hashes and repair it with --repair.",
     cmdCompletions: "Dynamic completions for bash, zsh and fish: game versions and Java runtimes.",
+    noticeTitle: "RML is an unofficial utility for launching Minecraft.",
+    noticeText: "Mojang Studios and Microsoft own all rights to Minecraft and its trademarks. RML is not approved by or associated with either company.",
     footerReleases: "Releases", backTop: "Back to top ↑"
   }
 };
@@ -286,7 +290,10 @@ loadRepoStats("musdev13/rmlib", "rmlib");
 /* typing terminal */
 const cmdEls = [...document.querySelectorAll(".term-line .cmd")];
 const terminalEl = document.querySelector("#terminal");
+let skipTyping = false;
 function fillTerminalInstantly() {
+  skipTyping = true;
+  terminalEl.querySelector(".caret")?.remove();
   cmdEls.forEach((el) => { el.textContent = el.dataset.text || ""; });
 }
 async function typeTerminal() {
@@ -294,9 +301,11 @@ async function typeTerminal() {
   const caret = document.createElement("span");
   caret.className = "caret";
   for (const el of cmdEls) {
+    if (skipTyping) return;
     el.after(caret);
     const text = el.dataset.text || "";
     for (let i = 1; i <= text.length; i++) {
+      if (skipTyping) return;
       el.textContent = text.slice(0, i);
       await new Promise((r) => setTimeout(r, 34));
     }

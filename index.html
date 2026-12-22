@@ -9,12 +9,12 @@
   <link rel="icon" href="assets/logo-mark.png" type="image/png">
   <link rel="preload" as="image" href="assets/hero-world.png">
   <link rel="stylesheet" href="styles.css">
-  <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <noscript><style>[data-reveal] { opacity: 1; translate: none; }</style></noscript>
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <a class="brand" href="#top" aria-label="RML — на главную">
       <img class="brand-mark" src="assets/logo-mark.png" alt="">
       <img class="brand-word" src="assets/logo-word.png" alt="RML">
@@ -52,10 +52,12 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-content">
         <h1 id="hero-title" class="visually-hidden">RML — Rust Minecraft Launcher</h1>
-        <img class="hero-logo" src="assets/logo-lockup.png" alt="RML — Rust Minecraft Launcher">
+        <div class="hero-art">
+          <img class="hero-logo" src="assets/logo-lockup.png" width="498" height="266" alt="RML — Rust Minecraft Launcher">
+        </div>
         <p class="hero-subtitle" data-i18n="heroSubtitle">Универсальный лаунчер для Minecraft</p>
         <div class="hero-badges" aria-hidden="true">
           <span class="badge" id="release-version">v0.16.0</span>
@@ -253,6 +255,10 @@
   </main>
 
   <footer class="site-footer">
+    <p class="footer-notice">
+      <strong data-i18n="noticeTitle">RML — неофициальная утилита для запуска Minecraft.</strong>
+      <span data-i18n="noticeText">Все права на Minecraft и товарные знаки игры принадлежат Mojang Studios и Microsoft. RML не связан с этими компаниями и не одобрен ими.</span>
+    </p>
     <span>© <span id="year"></span> RML — Rust Minecraft Launcher</span>
     <nav class="footer-links" aria-label="Ссылки в подвале">
       <a href="https://github.com/musdev13/rml" target="_blank" rel="noreferrer">GitHub</a>
