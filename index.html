@@ -1,34 +1,33 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="RML — универсальный лаунчер для Minecraft на Rust: vanilla, Fabric и NeoForge, аккаунты Microsoft и Ely.by, Modrinth из терминала.">
-  <title>RML — Rust Minecraft Launcher</title>
+  <meta name="description" content="" data-i18n-attr="content:metaDescription">
+  <title data-i18n="pageTitle"></title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-world.png">
-  <link rel="stylesheet" href="styles.css">
-  <noscript><style>[data-reveal] { opacity: 1; translate: none; }</style></noscript>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="RML — на главную">
+    <a class="brand" href="#top" data-i18n-attr="aria-label:brandHome">
       <img class="brand-mark" src="assets/logo.svg" alt="">
     </a>
 
-    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+    <button class="menu-toggle" type="button" data-i18n-attr="aria-label:openMenu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
 
-    <nav class="main-nav" aria-label="Главная навигация">
-      <a class="nav-link active" href="#top" data-i18n="navHome">Главная</a>
-      <a class="nav-link" href="#features" data-i18n="navFeatures">Возможности</a>
-      <a class="nav-link" href="#download" data-i18n="navDownload">Скачать</a>
-      <a class="nav-link" href="#docs" data-i18n="navDocs">Документация</a>
-      <a class="nav-link nav-external" href="https://github.com/musdev13/rml" target="_blank" rel="noreferrer"><span data-i18n="navDevelopment">Разработка</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4"/></svg></a>
+    <nav class="main-nav" data-i18n-attr="aria-label:mainNavigation">
+      <a class="nav-link active" href="#top" data-i18n="navHome"></a>
+      <a class="nav-link" href="#features" data-i18n="navFeatures"></a>
+      <a class="nav-link" href="#download" data-i18n="navDownload"></a>
+      <a class="nav-link" href="#docs" data-i18n="navDocs"></a>
+      <a class="nav-link nav-external" href="https://github.com/musdev13/rml" target="_blank" rel="noreferrer"><span data-i18n="navDevelopment"></span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4"/></svg></a>
     </nav>
 
     <div class="header-actions">
@@ -40,9 +39,10 @@
       </a>
       <span class="action-divider"></span>
       <div class="language-select">
-        <select id="language" aria-label="Выбрать язык">
-          <option value="ru" lang="ru">Русский</option>
-          <option value="en" lang="en">English</option>
+        <select id="language" data-i18n-attr="aria-label:chooseLanguage">
+          <option value="ru" lang="ru" data-i18n="languageRu"></option>
+          <option value="uk" lang="uk" data-i18n="languageUk"></option>
+          <option value="en" lang="en" data-i18n="languageEn"></option>
         </select>
         <button class="language-toggle" id="language-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
@@ -56,6 +56,10 @@
 
   <main>
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-slide is-active"></div>
+        <div class="hero-slide"></div>
+      </div>
       <div class="hero-content">
         <h1 id="hero-title" class="visually-hidden">RML — Rust Minecraft Launcher</h1>
         <div class="hero-art">
@@ -71,7 +75,7 @@
         <div class="hero-buttons">
           <a class="button button-primary" href="#download">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
-            <span data-i18n="downloadRml">Скачать RML</span>
+            <span data-i18n="downloadRml"></span>
           </a>
           <a class="button button-secondary" href="https://github.com/musdev13/rml" target="_blank" rel="noreferrer">
             <svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.62 1.2 3.26.92.1-.72.4-1.2.71-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.06 1.14a10.65 10.65 0 0 1 5.57 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.12 2.95.72.78 1.14 1.77 1.14 2.99 0 4.29-2.62 5.23-5.11 5.5.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
@@ -80,51 +84,51 @@
           </a>
         </div>
       </div>
-      <a class="scroll-cue" href="#features" aria-label="Прокрутить вниз"><span class="mouse"><i></i></span><span class="scroll-chevron"></span></a>
+      <a class="scroll-cue" href="#features" data-i18n-attr="aria-label:scrollDown"><span class="mouse"><i></i></span><span class="scroll-chevron"></span></a>
       <div class="hero-vignette"></div>
     </section>
 
     <section class="content-section features-section" id="features">
       <div class="section-inner">
-        <p class="eyebrow" data-reveal data-i18n="featuresEyebrow">RML / ВОЗМОЖНОСТИ</p>
-        <h2 data-reveal style="--d:.08s" data-i18n="featuresTitle">Всё необходимое для запуска Minecraft</h2>
-        <p class="section-lead" data-reveal style="--d:.16s" data-i18n="featuresLead">Один лаунчер в терминале — версии, модлоадеры, аккаунты и моды без лишнего шума.</p>
+        <p class="eyebrow" data-reveal data-i18n="featuresEyebrow"></p>
+        <h2 data-reveal data-i18n="featuresTitle" class="delay-08"></h2>
+        <p class="section-lead delay-08" data-reveal data-i18n="featuresLead"></p>
         <div class="feature-grid">
           <article class="feature-card" data-reveal>
             <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="fill" d="M10 8.2v7.6L16.5 12Z"/></svg></span>
-            <h3 data-i18n="feat1Title">Игра и модлоадеры</h3>
-            <p data-i18n="feat1Text">Vanilla, Fabric и NeoForge: установка и запуск одной командой.</p>
-            <button class="feature-code copy-command" type="button" data-copy-command="rml run 26.3 --fabric 0.20.1" aria-label="Скопировать команду"><span>rml run 26.3 --fabric 0.20.1</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+            <h3 data-i18n="feat1Title"></h3>
+            <p data-i18n="feat1Text"></p>
+            <button class="feature-code copy-command" type="button" data-copy-command="rml run 26.3 --fabric 0.20.1" data-i18n-attr="aria-label:copyCommand"><span>rml run 26.3 --fabric 0.20.1</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
           </article>
-          <article class="feature-card" data-reveal style="--d:.1s">
+          <article class="feature-card delay-08" data-reveal>
             <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-            <h3 data-i18n="feat2Title">Аккаунты и профили</h3>
-            <p data-i18n="feat2Text">Microsoft по device code и Ely.by; сохранённый профиль подхватывается при запуске.</p>
-            <button class="feature-code copy-command" type="button" data-copy-command="rml login ms --save" aria-label="Скопировать команду"><span>rml login ms --save</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+            <h3 data-i18n="feat2Title"></h3>
+            <p data-i18n="feat2Text"></p>
+            <button class="feature-code copy-command" type="button" data-copy-command="rml login ms --save" data-i18n-attr="aria-label:copyCommand"><span>rml login ms --save</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
           </article>
-          <article class="feature-card" data-reveal style="--d:.2s">
+          <article class="feature-card delay-08" data-reveal>
             <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-            <h3 data-i18n="feat3Title">Modrinth из CLI</h3>
-            <p data-i18n="feat3Text">Поиск и установка модов, модпаков, шейдеров и датапаков — прямо из терминала.</p>
-            <button class="feature-code copy-command" type="button" data-copy-command="rml modrinth search sodium -t mod" aria-label="Скопировать команду"><span>rml modrinth search sodium -t mod</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+            <h3 data-i18n="feat3Title"></h3>
+            <p data-i18n="feat3Text"></p>
+            <button class="feature-code copy-command" type="button" data-copy-command="rml modrinth search sodium -t mod" data-i18n-attr="aria-label:copyCommand"><span>rml modrinth search sodium -t mod</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
           </article>
           <article class="feature-card" data-reveal>
             <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 4.9-9 4.9-9-4.9Z"/><path d="m3 11.9 9 4.9 9-4.9"/><path d="m3 16.9 9 4.9 9-4.9"/></svg></span>
-            <h3 data-i18n="feat4Title">Ресурсы под контролем</h3>
-            <p data-i18n="feat4Text">Список модов и ресурспаков, enable/disable, lock-снапшоты хешей SHA-1.</p>
-            <button class="feature-code copy-command" type="button" data-copy-command="rml resman mods list" aria-label="Скопировать команду"><span>rml resman mods list</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+            <h3 data-i18n="feat4Title"></h3>
+            <p data-i18n="feat4Text"></p>
+            <button class="feature-code copy-command" type="button" data-copy-command="rml resman mods list" data-i18n-attr="aria-label:copyCommand"><span>rml resman mods list</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
           </article>
-          <article class="feature-card" data-reveal style="--d:.1s">
+          <article class="feature-card delay-08" data-reveal>
             <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M3 8h14v6.5A3.5 3.5 0 0 1 13.5 18h-7A3.5 3.5 0 0 1 3 14.5Z"/><path d="M7 2.5v2M11 2.5v2"/></svg></span>
-            <h3 data-i18n="feat5Title">Java подберётся сама</h3>
-            <p data-i18n="feat5Text">Нужная версия Java ставится при установке игры, рантаймы видны в одном списке.</p>
-            <button class="feature-code copy-command" type="button" data-copy-command="rml java list" aria-label="Скопировать команду"><span>rml java list</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+            <h3 data-i18n="feat5Title"></h3>
+            <p data-i18n="feat5Text"></p>
+            <button class="feature-code copy-command" type="button" data-copy-command="rml java list" data-i18n-attr="aria-label:copyCommand"><span>rml java list</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
           </article>
-          <article class="feature-card" data-reveal style="--d:.2s">
+          <article class="feature-card delay-08" data-reveal>
             <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg></span>
-            <h3 data-i18n="feat6Title">Лёгкий и открытый</h3>
-            <p data-i18n="feat6Text">CLI на Rust поверх библиотеки rmlib, лицензия MIT, разработка — на GitHub.</p>
-            <button class="feature-code copy-command" type="button" data-copy-command="MIT · Rust · CLI" aria-label="Скопировать команду"><span>MIT · Rust · CLI</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+            <h3 data-i18n="feat6Title"></h3>
+            <p data-i18n="feat6Text"></p>
+            <button class="feature-code copy-command" type="button" data-copy-command="MIT · Rust · CLI" data-i18n-attr="aria-label:copyCommand"><span>MIT · Rust · CLI</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
           </article>
         </div>
       </div>
@@ -132,43 +136,43 @@
 
     <section class="content-section download-section" id="download">
       <div class="section-inner">
-        <p class="eyebrow" data-reveal data-i18n="downloadEyebrow">RML / ЗАГРУЗКА</p>
-        <h2 data-reveal style="--d:.08s" data-i18n="downloadTitle">Готов начать?</h2>
-        <p class="section-lead" data-reveal style="--d:.16s" data-i18n="downloadLead">Скачай лаунчер или библиотеку — версии и ссылки подтягиваются из GitHub API с последнего релиза.</p>
+        <p class="eyebrow" data-reveal data-i18n="downloadEyebrow"></p>
+        <h2 data-reveal data-i18n="downloadTitle" class="delay-08"></h2>
+        <p class="section-lead delay-08" data-reveal data-i18n="downloadLead"></p>
         <div class="download-grid">
           <article class="dl-card" data-reveal>
             <div class="dl-card-head"><span class="dl-name">rml</span><span class="dl-version" id="rml-version">v0.16.0</span></div>
-            <p data-i18n="rmlCardDesc">CLI-лаунчер для Minecraft: готовые бинари для Windows и Linux, исходный код и документация.</p>
+            <p data-i18n="rmlCardDesc"></p>
             <div class="dl-meta" id="rml-release-meta">v0.16.0 (rmlib: 0.16.0) (musutils: 0.8.0)</div>
-            <div class="dl-meta dl-repo-stats" id="rml-repo-stats">★ 2 · ⑂ 1 · 22 дек. 2026</div>
-            <a class="button button-primary" id="rml-download-btn" href="https://github.com/musdev13/rml/releases/latest" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg><span data-i18n="downloadRml">Скачать RML</span></a>
+            <div class="dl-meta dl-repo-stats" id="rml-repo-stats"></div>
+            <a class="button button-primary" id="rml-download-btn" href="https://github.com/musdev13/rml/releases/latest" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg><span data-i18n="downloadRml"></span></a>
             <div class="dl-assets">
-              <a class="dl-link" id="dl-rml-linux" href="https://github.com/musdev13/rml/releases/download/v0.16.0-0.16.0-0.8.0/rml" target="_blank" rel="noreferrer"><span data-i18n="dlLinux">Linux-бинарь</span> <span id="dl-rml-linux-size">· 16.2 MB</span> ↓</a>
-              <a class="dl-link" id="dl-rml-windows" href="https://github.com/musdev13/rml/releases/download/v0.16.0-0.16.0-0.8.0/rml.exe" target="_blank" rel="noreferrer"><span data-i18n="dlWindows">Windows .exe</span> <span id="dl-rml-windows-size">· 22.1 MB</span> ↓</a>
+              <a class="dl-link" id="dl-rml-linux" href="https://github.com/musdev13/rml/releases/download/v0.16.0-0.16.0-0.8.0/rml" target="_blank" rel="noreferrer"><span data-i18n="dlLinux"></span> <span id="dl-rml-linux-size">· 16.2 MB</span> ↓</a>
+              <a class="dl-link" id="dl-rml-windows" href="https://github.com/musdev13/rml/releases/download/v0.16.0-0.16.0-0.8.0/rml.exe" target="_blank" rel="noreferrer"><span data-i18n="dlWindows"></span> <span id="dl-rml-windows-size">· 22.1 MB</span> ↓</a>
             </div>
             <nav class="dl-card-links" aria-label="RML links">
-              <a href="https://github.com/musdev13/rml" target="_blank" rel="noreferrer" data-i18n="repoLink">Репозиторий</a>
-              <a id="rml-releases-link" href="https://github.com/musdev13/rml/releases" target="_blank" rel="noreferrer" data-i18n="allReleases">Все релизы</a>
+              <a href="https://github.com/musdev13/rml" target="_blank" rel="noreferrer" data-i18n="repoLink"></a>
+              <a id="rml-releases-link" href="https://github.com/musdev13/rml/releases" target="_blank" rel="noreferrer" data-i18n="allReleases"></a>
             </nav>
           </article>
-          <article class="dl-card" data-reveal style="--d:.12s">
+          <article class="dl-card delay-08" data-reveal>
             <div class="dl-card-head"><span class="dl-name">rmlib</span><span class="dl-version" id="rmlib-version">v0.16.0</span></div>
-            <p data-i18n="rmlibCardDesc">Библиотека с логикой лаунчера на Rust — на ней построен сам rml. Для Linux: librmlib.so и заголовочный файл.</p>
+            <p data-i18n="rmlibCardDesc"></p>
             <div class="dl-meta" id="rmlib-release-meta">v0.16.0 (musutils: 0.8.0)</div>
-            <div class="dl-meta dl-repo-stats" id="rmlib-repo-stats">★ 0 · ⑂ 1 · 1 нояб. 2026</div>
-            <a class="button button-secondary" id="rmlib-download-btn" href="https://github.com/musdev13/rmlib/releases/latest" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg><span data-i18n="downloadRmlib">Скачать rmlib</span></a>
+            <div class="dl-meta dl-repo-stats" id="rmlib-repo-stats"></div>
+            <a class="button button-secondary" id="rmlib-download-btn" href="https://github.com/musdev13/rmlib/releases/latest" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg><span data-i18n="downloadRmlib"></span></a>
             <div class="dl-assets">
               <a class="dl-link" id="dl-rmlib-so" href="https://github.com/musdev13/rmlib/releases/download/v0.16.0-0.8.0/librmlib.so" target="_blank" rel="noreferrer">librmlib.so <span id="dl-rmlib-so-size">· 14.2 MB</span> ↓</a>
               <a class="dl-link" id="dl-rmlib-h" href="https://github.com/musdev13/rmlib/releases/download/v0.16.0-0.8.0/rmlib.h" target="_blank" rel="noreferrer">rmlib.h <span id="dl-rmlib-h-size">· 10 KB</span> ↓</a>
             </div>
             <nav class="dl-card-links" aria-label="rmlib links">
-              <a href="https://github.com/musdev13/rmlib" target="_blank" rel="noreferrer" data-i18n="repoLink">Репозиторий</a>
-              <a id="rmlib-releases-link" href="https://github.com/musdev13/rmlib/releases" target="_blank" rel="noreferrer" data-i18n="allReleases">Все релизы</a>
-              <a href="https://musdev13.github.io/rmlib/" target="_blank" rel="noreferrer" data-i18n="navDocs">Документация</a>
+              <a href="https://github.com/musdev13/rmlib" target="_blank" rel="noreferrer" data-i18n="repoLink"></a>
+              <a id="rmlib-releases-link" href="https://github.com/musdev13/rmlib/releases" target="_blank" rel="noreferrer" data-i18n="allReleases"></a>
+              <a href="https://musdev13.github.io/rmlib/" target="_blank" rel="noreferrer" data-i18n="navDocs"></a>
             </nav>
           </article>
         </div>
-        <p class="download-note" data-reveal data-i18n="downloadNote">Нужна JRE/JDK подходящей версии. macOS: сборка из исходников — cargo build --release.</p>
+        <p class="download-note" data-reveal data-i18n="downloadNote"></p>
       </div>
     </section>
 
@@ -176,17 +180,17 @@
       <div class="section-inner">
         <div class="docs-inner">
           <div>
-            <p class="eyebrow" data-reveal data-i18n="docsEyebrow">RML / ДОКУМЕНТАЦИЯ</p>
-            <h2 data-reveal style="--d:.08s" data-i18n="docsTitle">Быстрый старт и документация</h2>
-            <p class="section-lead" data-reveal style="--d:.16s" data-i18n="docsLead">Выполняй команды по одной в терминале, чтобы подготовить и запустить ванильную версию Minecraft.</p>
+            <p class="eyebrow" data-reveal data-i18n="docsEyebrow"></p>
+            <h2 data-reveal data-i18n="docsTitle" class="delay-08"></h2>
+            <p class="section-lead delay-08" data-reveal data-i18n="docsLead"></p>
           </div>
-          <a class="text-link" href="https://musdev13.github.io/rml/" target="_blank" rel="noreferrer"><span data-i18n="openDocs">Вся документация</span><span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://musdev13.github.io/rml/" target="_blank" rel="noreferrer"><span data-i18n="openDocs"></span><span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="terminal" id="terminal" data-reveal>
           <div class="terminal-bar">
-            <span class="terminal-title"><span>rml — </span>quick start</span>
-            <button class="copy-btn" type="button" data-copy="#terminal-body" data-i18n="copyBtn" aria-live="polite">Копировать</button>
+            <span class="terminal-title"><span>rml — </span><span data-i18n="quickStart"></span></span>
+            <button class="copy-btn" type="button" data-copy="#terminal-body" data-i18n="copyBtn" aria-live="polite"></button>
           </div>
           <div class="terminal-body" id="terminal-body">
             <span class="term-line"><span class="prompt">$</span> <span class="cmd" data-text="rml init"></span></span>
@@ -201,30 +205,30 @@
         <div class="steps-grid">
           <article class="step-card" data-reveal>
             <span class="step-num">1</span>
-            <h3 data-i18n="step1Title">Скачай бинарь</h3>
-            <p data-i18n="step1Text">Готовая сборка для Windows и Linux лежит в Releases; для macOS — сборка из исходников. Нужна JRE/JDK.</p>
+            <h3 data-i18n="step1Title"></h3>
+            <p data-i18n="step1Text"></p>
           </article>
-          <article class="step-card" data-reveal style="--d:.1s">
+          <article class="step-card delay-08" data-reveal>
             <span class="step-num">2</span>
-            <h3 data-i18n="step2Title">Инициализируй</h3>
-            <p data-i18n="step2Text">rml init создаст paths.json и каталоги ~/rml — assets, libs, versions, auth и runtime.</p>
+            <h3 data-i18n="step2Title"></h3>
+            <p data-i18n="step2Text"></p>
           </article>
-          <article class="step-card" data-reveal style="--d:.2s">
+          <article class="step-card delay-08" data-reveal>
             <span class="step-num">3</span>
-            <h3 data-i18n="step3Title">Установи версию</h3>
-            <p data-i18n="step3Text">Команда скачает клиент, библиотеки, ассеты и нужную этой версии Java.</p>
+            <h3 data-i18n="step3Title"></h3>
+            <p data-i18n="step3Text"></p>
           </article>
-          <article class="step-card" data-reveal style="--d:.3s">
+          <article class="step-card delay-08" data-reveal>
             <span class="step-num">4</span>
-            <h3 data-i18n="step4Title">Запускайся</h3>
-            <p data-i18n="step4Text">Игра стартует одной командой; никнейм, Ely.by, Fabric и память — флагами rml run.</p>
+            <h3 data-i18n="step4Title"></h3>
+            <p data-i18n="step4Text"></p>
           </article>
         </div>
 
         <div class="terminal" data-reveal>
           <div class="terminal-bar">
-            <span class="terminal-title">paths.json <span data-i18n="configContext">после rml init</span></span>
-            <button class="copy-btn" type="button" data-copy="#config-snippet" data-i18n="copyBtn" aria-live="polite">Копировать</button>
+            <span class="terminal-title">paths.json <span data-i18n="configContext"></span></span>
+            <button class="copy-btn" type="button" data-copy="#config-snippet" data-i18n="copyBtn" aria-live="polite"></button>
           </div>
           <pre class="terminal-body" id="config-snippet">{
   "assets_path": <span>"~/rml/assets"</span>,
@@ -235,22 +239,22 @@
 }</pre>
         </div>
 
-        <h3 class="commands-heading" data-reveal data-i18n="commandsTitle">Все команды</h3>
+        <h3 class="commands-heading" data-reveal data-i18n="commandsTitle"></h3>
         <div class="commands-grid">
-          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/getting-started/installation/" target="_blank" rel="noreferrer"><span class="command-name">Installation</span><p data-i18n="cmdInstall">Готовые бинари Windows/Linux, требования к Java и сборка из исходников.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal style="--d:.08s" href="https://musdev13.github.io/rml/pages/getting-started/init/" target="_blank" rel="noreferrer"><span class="command-name">rml init</span><p data-i18n="cmdInit">Первый запуск: paths.json и каталоги assets, libs, versions, auth, runtime.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal style="--d:.16s" href="https://musdev13.github.io/rml/pages/commands/versions/" target="_blank" rel="noreferrer"><span class="command-name">rml versions</span><p data-i18n="cmdVersions">Список версий Mojang и установка клиента, библиотек, ассетов и Java.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/commands/run/" target="_blank" rel="noreferrer"><span class="command-name">rml run</span><p data-i18n="cmdRun">Запуск игры: RAM, профили, инстансы, Fabric/NeoForge, свои JVM-аргументы.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal style="--d:.08s" href="https://musdev13.github.io/rml/pages/commands/java/" target="_blank" rel="noreferrer"><span class="command-name">rml java</span><p data-i18n="cmdJava">Список, установка и ремонт рантаймов Java: Mojang, Adoptium, OpenJDK.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal style="--d:.16s" href="https://musdev13.github.io/rml/pages/commands/login/ms/" target="_blank" rel="noreferrer"><span class="command-name">rml login ms</span><p data-i18n="cmdLoginMs">Вход в Microsoft-аккаунт по device code, сохранение профиля и refresh токена.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/commands/login/ely/" target="_blank" rel="noreferrer"><span class="command-name">rml login ely</span><p data-i18n="cmdLoginEly">Ely.by: вход по логину или через браузер, патч Authlib, скины и профиль.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal style="--d:.08s" href="https://musdev13.github.io/rml/pages/commands/modloaders/fabric/" target="_blank" rel="noreferrer"><span class="command-name">rml modloaders fabric</span><p data-i18n="cmdFabric">Список и установка версий Fabric Loader под нужную версию игры.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal style="--d:.16s" href="https://musdev13.github.io/rml/pages/commands/modloaders/neoforge/" target="_blank" rel="noreferrer"><span class="command-name">rml modloaders neoforge</span><p data-i18n="cmdNeoforge">Список и установка версий NeoForge под нужную версию игры.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/commands/modrinth/" target="_blank" rel="noreferrer"><span class="command-name">rml modrinth</span><p data-i18n="cmdModrinth">Поиск и установка модов, модпаков, шейдеров и датапаков из каталога Modrinth.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal style="--d:.08s" href="https://musdev13.github.io/rml/pages/commands/resman/mods/" target="_blank" rel="noreferrer"><span class="command-name">rml resman mods</span><p data-i18n="cmdResmanMods">Список установленных модов, enable/disable/toggle и lock-снапшоты хешей.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal style="--d:.16s" href="https://musdev13.github.io/rml/pages/commands/resman/resourcepacks/" target="_blank" rel="noreferrer"><span class="command-name">rml resman resourcepacks</span><p data-i18n="cmdResmanPacks">Управление установленными ресурс-паками: список и переключение состояния.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/commands/verify/" target="_blank" rel="noreferrer"><span class="command-name">rml verify</span><p data-i18n="cmdVerify">Проверка целостности версии по хешам манифестов и ремонт флагами --repair.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
-          <a class="command-card" data-reveal style="--d:.08s" href="https://musdev13.github.io/rml/pages/commands/completions/" target="_blank" rel="noreferrer"><span class="command-name">completions</span><p data-i18n="cmdCompletions">Динамические подсказки для bash, zsh и fish: версии игры и рантаймы Java.</p><span class="command-link"><span data-i18n="readDocs">Читать</span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/getting-started/installation/" target="_blank" rel="noreferrer"><span class="command-name" data-i18n="cmdNameInstall"></span><p data-i18n="cmdInstall"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card delay-08" data-reveal href="https://musdev13.github.io/rml/pages/getting-started/init/" target="_blank" rel="noreferrer"><span class="command-name">rml init</span><p data-i18n="cmdInit"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card delay-08" data-reveal href="https://musdev13.github.io/rml/pages/commands/versions/" target="_blank" rel="noreferrer"><span class="command-name">rml versions</span><p data-i18n="cmdVersions"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/commands/run/" target="_blank" rel="noreferrer"><span class="command-name">rml run</span><p data-i18n="cmdRun"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card delay-08" data-reveal href="https://musdev13.github.io/rml/pages/commands/java/" target="_blank" rel="noreferrer"><span class="command-name">rml java</span><p data-i18n="cmdJava"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card delay-08" data-reveal href="https://musdev13.github.io/rml/pages/commands/login/ms/" target="_blank" rel="noreferrer"><span class="command-name">rml login ms</span><p data-i18n="cmdLoginMs"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/commands/login/ely/" target="_blank" rel="noreferrer"><span class="command-name">rml login ely</span><p data-i18n="cmdLoginEly"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card delay-08" data-reveal href="https://musdev13.github.io/rml/pages/commands/modloaders/fabric/" target="_blank" rel="noreferrer"><span class="command-name">rml modloaders fabric</span><p data-i18n="cmdFabric"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card delay-08" data-reveal href="https://musdev13.github.io/rml/pages/commands/modloaders/neoforge/" target="_blank" rel="noreferrer"><span class="command-name">rml modloaders neoforge</span><p data-i18n="cmdNeoforge"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/commands/modrinth/" target="_blank" rel="noreferrer"><span class="command-name">rml modrinth</span><p data-i18n="cmdModrinth"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card delay-08" data-reveal href="https://musdev13.github.io/rml/pages/commands/resman/mods/" target="_blank" rel="noreferrer"><span class="command-name">rml resman mods</span><p data-i18n="cmdResmanMods"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card delay-08" data-reveal href="https://musdev13.github.io/rml/pages/commands/resman/resourcepacks/" target="_blank" rel="noreferrer"><span class="command-name">rml resman resourcepacks</span><p data-i18n="cmdResmanPacks"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card" data-reveal href="https://musdev13.github.io/rml/pages/commands/verify/" target="_blank" rel="noreferrer"><span class="command-name">rml verify</span><p data-i18n="cmdVerify"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
+          <a class="command-card delay-08" data-reveal href="https://musdev13.github.io/rml/pages/commands/completions/" target="_blank" rel="noreferrer"><span class="command-name">completions</span><p data-i18n="cmdCompletions"></p><span class="command-link"><span data-i18n="readDocs"></span><span aria-hidden="true">→</span></span></a>
         </div>
       </div>
     </section>
@@ -258,17 +262,21 @@
 
   <footer class="site-footer">
     <p class="footer-notice">
-      <strong data-i18n="noticeTitle">RML — неофициальная утилита для запуска Minecraft.</strong>
-      <span data-i18n="noticeText">Все права на Minecraft и товарные знаки игры принадлежат Mojang Studios и Microsoft. RML не связан с этими компаниями и не одобрен ими.</span>
+      <strong data-i18n="noticeTitle"></strong>
+      <span data-i18n="noticeText"></span>
     </p>
     <span>© <span id="year"></span> RML — Rust Minecraft Launcher</span>
-    <nav class="footer-links" aria-label="Ссылки в подвале">
+    <nav class="footer-links" data-i18n-attr="aria-label:footerLinks">
       <a href="https://github.com/musdev13/rml" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://github.com/musdev13/rml/releases/latest" target="_blank" rel="noreferrer" data-i18n="footerReleases">Релизы</a>
-      <a href="https://musdev13.github.io/rml/" target="_blank" rel="noreferrer" data-i18n="navDocs">Документация</a>
-      <a href="#top" data-i18n="backTop">Наверх ↑</a>
+      <a href="https://github.com/musdev13/rml/releases/latest" target="_blank" rel="noreferrer" data-i18n="footerReleases"></a>
+      <a href="https://musdev13.github.io/rml/" target="_blank" rel="noreferrer" data-i18n="navDocs"></a>
+      <a href="#top" data-i18n="backTop"></a>
     </nav>
   </footer>
-  <script src="script.js"></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/releases.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/hero-carousel.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
