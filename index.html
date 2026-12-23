@@ -39,14 +39,18 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.4 19 19.3c-.2 1-.78 1.23-1.57.77l-4.34-3.2-2.1 2.02c-.23.23-.43.43-.88.43l.32-4.58 8.34-7.53c.36-.33-.08-.51-.57-.18L7.9 13.44 3.45 12.05c-.97-.3-1-1 .2-1.47l17.42-6.71c.8-.3 1.5.2 1.26 1.54Z"/></svg>
       </a>
       <span class="action-divider"></span>
-      <label class="language-select" aria-label="Язык сайта">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <div class="language-select">
         <select id="language" aria-label="Выбрать язык">
-          <option value="ru">Русский</option>
-          <option value="en">English</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="en" lang="en">English</option>
         </select>
-        <span class="chevron"></span>
-      </label>
+        <button class="language-toggle" id="language-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span class="language-current"></span>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <div class="language-menu" id="language-menu" role="menu" aria-labelledby="language-toggle" inert></div>
+      </div>
     </div>
   </header>
 
