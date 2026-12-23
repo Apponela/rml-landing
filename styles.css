@@ -51,7 +51,7 @@ button, select { font: inherit; }
 .language-select option { background: #121a2d; color: #fff; }
 .language-toggle:not([hidden]) { display: flex; align-items: center; gap: 9px; }
 .language-toggle:hover { background: rgba(255,255,255,.09); border-color: rgba(194,205,226,.36); }
-.language-toggle[aria-expanded="true"] { background: #141f28; border-color: rgba(160,238,113,.45); color: #b9f58f; }
+.language-toggle[aria-expanded="true"] { background: #10243a; border-color: rgba(85,184,255,.45); color: #8bdcff; }
 .language-toggle svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .language-toggle .chevron { width: 15px; margin-left: auto; transition: transform .24s var(--ease-out); }
 .language-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
@@ -73,7 +73,7 @@ button, select { font: inherit; }
 }
 .language-menu [aria-checked="false"]:hover { background: rgba(255,255,255,.07); color: white; }
 .language-menu button:focus-visible { outline-offset: -2px; }
-.language-menu [aria-checked="true"] { background: rgba(141,240,91,.1); color: #a2f36e; }
+.language-menu [aria-checked="true"] { background: rgba(85,184,255,.13); color: #8bdcff; }
 .language-menu [aria-checked="true"]::after {
   content: ""; width: 5px; height: 10px; margin: 0 3px 3px 0; transform: rotate(45deg);
   border: solid currentColor; border-width: 0 2px 2px 0;
