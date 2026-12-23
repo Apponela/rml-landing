@@ -239,6 +239,35 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 /* copy buttons */
+document.querySelectorAll("[data-copy-command]").forEach((button) => {
+  let resetTimer;
+  const copyLabel = "Скопировать команду";
+  button.addEventListener("click", async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyCommand);
+      copied = true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = button.dataset.copyCommand;
+      ta.readOnly = true;
+      ta.style.position = "fixed";
+      document.body.appendChild(ta);
+      try { ta.select(); copied = document.execCommand("copy"); }
+      catch { copied = false; }
+      finally { ta.remove(); }
+    }
+    clearTimeout(resetTimer);
+    button.classList.toggle("is-copied", copied);
+    button.classList.toggle("is-error", !copied);
+    button.setAttribute("aria-label", copied ? "Команда скопирована" : "Не удалось скопировать команду");
+    resetTimer = setTimeout(() => {
+      button.classList.remove("is-copied", "is-error");
+      button.setAttribute("aria-label", copyLabel);
+    }, 1600);
+  });
+});
+
 document.querySelectorAll("[data-copy]").forEach((button) => {
   let resetTimer;
   button.addEventListener("click", async () => {
