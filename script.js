@@ -1,5 +1,6 @@
 const translations = {
   ru: {
+    chooseLanguage: "Выбрать язык", openMenu: "Открыть меню", closeMenu: "Закрыть меню",
     navHome: "Главная", navFeatures: "Возможности", navDownload: "Скачать", navDocs: "Документация", navDevelopment: "Разработка",
     heroSubtitle: "Универсальный лаунчер для Minecraft", downloadRml: "Скачать RML",
     featuresEyebrow: "RML / ВОЗМОЖНОСТИ", featuresTitle: "Всё необходимое для запуска Minecraft", featuresLead: "Один лаунчер в терминале — версии, модлоадеры, аккаунты и моды без лишнего шума.",
@@ -42,6 +43,7 @@ const translations = {
     footerReleases: "Релизы", backTop: "Наверх ↑"
   },
   en: {
+    chooseLanguage: "Choose language", openMenu: "Open menu", closeMenu: "Close menu",
     navHome: "Home", navFeatures: "Features", navDownload: "Download", navDocs: "Documentation", navDevelopment: "Development",
     heroSubtitle: "A universal launcher for Minecraft", downloadRml: "Download RML",
     featuresEyebrow: "RML / FEATURES", featuresTitle: "Everything you need to launch Minecraft", featuresLead: "One launcher in your terminal — versions, modloaders, accounts and mods, zero clutter.",
@@ -86,6 +88,9 @@ const translations = {
 };
 
 const languageSelect = document.querySelector("#language");
+const languageToggle = document.querySelector("#language-toggle");
+const languageLabel = languageToggle.querySelector(".language-current");
+const languageMenu = document.querySelector("#language-menu");
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -157,15 +162,41 @@ function renderRepoStats() {
   }
 }
 
+/* Keep the native select as the source of language names and values. */
+const languageItems = Array.from(languageSelect.options, (option) => {
+  const item = document.createElement("button");
+  item.type = "button";
+  item.tabIndex = -1;
+  item.lang = option.lang;
+  item.textContent = option.label;
+  item.setAttribute("role", "menuitemradio");
+  item.addEventListener("click", () => {
+    closeLanguageMenu(true);
+    if (option.value === currentLang) return;
+    setLanguage(option.value);
+    if (!reducedMotion.matches) {
+      languageLabel.animate({ opacity: [.35, 1] }, { duration: 180, easing: "ease-out" });
+    }
+  });
+  languageMenu.append(item);
+  return item;
+});
+
 function setLanguage(language) {
-  currentLang = translations[language] ? language : "ru";
+  languageSelect.value = language;
+  if (languageSelect.selectedIndex < 0) languageSelect.value = "ru";
+  currentLang = languageSelect.value;
   const dict = translations[currentLang];
   document.documentElement.lang = currentLang;
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
     if (dict[key]) element.textContent = dict[key];
   });
-  languageSelect.value = currentLang;
+  languageSelect.setAttribute("aria-label", dict.chooseLanguage);
+  languageLabel.textContent = languageSelect.selectedOptions[0].label;
+  languageToggle.setAttribute("aria-label", `${dict.chooseLanguage}: ${languageLabel.textContent}`);
+  languageItems.forEach((item, index) => item.setAttribute("aria-checked", String(index === languageSelect.selectedIndex)));
+  setNavOpen(false);
   renderReleaseMetas();
   renderRepoStats();
   try { localStorage.setItem("rml-lang", currentLang); } catch (e) { /* private mode */ }
@@ -175,17 +206,62 @@ let savedLang = "ru";
 try { savedLang = localStorage.getItem("rml-lang") || "ru"; } catch (e) { /* ignore */ }
 setLanguage(savedLang);
 languageSelect.addEventListener("change", (event) => setLanguage(event.target.value));
+if ("inert" in languageMenu) {
+  languageSelect.hidden = true;
+  languageToggle.hidden = false;
+}
 
-menuToggle.addEventListener("click", () => {
-  const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!expanded));
-  menuToggle.setAttribute("aria-label", expanded ? "Открыть меню" : "Закрыть меню");
-  mainNav.classList.toggle("open", !expanded);
+function setNavOpen(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", translations[currentLang][open ? "closeMenu" : "openMenu"]);
+  mainNav.classList.toggle("open", open);
+}
+menuToggle.addEventListener("click", () => setNavOpen(!mainNav.classList.contains("open")));
+mainNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setNavOpen(false)));
+
+function openLanguageMenu(index = languageSelect.selectedIndex) {
+  setNavOpen(false);
+  languageToggle.setAttribute("aria-expanded", "true");
+  languageMenu.inert = false;
+  languageItems[index].focus({ preventScroll: true });
+}
+
+function closeLanguageMenu(restoreFocus = false) {
+  languageToggle.setAttribute("aria-expanded", "false");
+  if (restoreFocus) languageToggle.focus({ preventScroll: true });
+  languageMenu.inert = true;
+}
+
+languageToggle.addEventListener("click", () => {
+  if (languageMenu.inert) openLanguageMenu();
+  else closeLanguageMenu();
 });
-mainNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  mainNav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-}));
+languageToggle.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  event.preventDefault();
+  openLanguageMenu(event.key === "ArrowDown" ? 0 : languageItems.length - 1);
+});
+languageMenu.addEventListener("keydown", (event) => {
+  const index = languageItems.indexOf(event.target);
+  const count = languageItems.length;
+  let next;
+  switch (event.key) {
+    case "Escape": event.preventDefault(); closeLanguageMenu(true); return;
+    case "Tab": closeLanguageMenu(true); return;
+    case "ArrowDown": next = (index + 1) % count; break;
+    case "ArrowUp": next = (index + count - 1) % count; break;
+    case "Home": next = 0; break;
+    case "End": next = count - 1; break;
+    default: return;
+  }
+  event.preventDefault();
+  languageItems[next].focus();
+});
+function dismissLanguageMenu(event) {
+  if (!languageMenu.inert && !languageToggle.parentElement.contains(event.target)) closeLanguageMenu();
+}
+document.addEventListener("click", dismissLanguageMenu);
+document.addEventListener("focusin", dismissLanguageMenu);
 
 const sections = [...document.querySelectorAll("main section[id]")];
 const navLinks = [...document.querySelectorAll(".nav-link")];
