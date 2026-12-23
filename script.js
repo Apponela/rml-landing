@@ -216,19 +216,24 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
   revealEls.forEach((el) => el.classList.add("in-view"));
 }
 
-/* header state, scroll progress, hero parallax */
+/* header state, scroll progress and hero effects */
 const header = document.querySelector(".site-header");
 const hero = document.querySelector(".hero");
+const scrollCue = document.querySelector(".scroll-cue");
+const cueFadeDistance = 180;
 const progress = document.querySelector("#scroll-progress");
 let ticking = false;
 function onScroll() {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
-    const y = window.scrollY;
-    header.classList.toggle("scrolled", y > 24);
+    const y = Math.max(0, window.scrollY);
     const max = document.documentElement.scrollHeight - window.innerHeight;
+    const cueVisibility = Math.max(0, 1 - y / cueFadeDistance);
+    header.classList.toggle("scrolled", y > 24);
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    scrollCue.style.setProperty("--cue-visibility", cueVisibility);
+    scrollCue.classList.toggle("is-hidden", cueVisibility === 0);
     if (!reducedMotion.matches && y < window.innerHeight) {
       hero.style.setProperty("--hero-y", `${Math.round(y * 0.18)}px`);
     }
