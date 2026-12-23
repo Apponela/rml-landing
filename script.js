@@ -15,13 +15,13 @@ const translations = {
     rmlCardDesc: "CLI-лаунчер для Minecraft: готовые бинари для Windows и Linux, исходный код и документация.",
     rmlibCardDesc: "Библиотека с логикой лаунчера на Rust — на ней построен сам rml. Для Linux: librmlib.so и заголовочный файл.",
     downloadRmlib: "Скачать rmlib", repoLink: "Репозиторий", allReleases: "Все релизы",
-    docsEyebrow: "RML / ДОКУМЕНТАЦИЯ", docsTitle: "Быстрый старт и документация", docsLead: "От установки до запуска с модами — по официальной документации RML.",
-    openDocs: "Вся документация", copyBtn: "Копировать", copyDone: "Скопировано ✓",
+    docsEyebrow: "RML / ДОКУМЕНТАЦИЯ", docsTitle: "Быстрый старт и документация", docsLead: "Выполняй команды по одной в терминале. Последняя строка — отдельный пример запуска с Fabric.",
+    openDocs: "Вся документация", copyBtn: "Копировать", copyDone: "Скопировано ✓", copyFailed: "Не удалось",
     step1Title: "Скачай бинарь", step1Text: "Готовая сборка для Windows и Linux лежит в Releases; для macOS — сборка из исходников. Нужна JRE/JDK.",
     step2Title: "Инициализируй", step2Text: "rml init создаст paths.json и каталоги ~/rml — assets, libs, versions, auth и runtime.",
     step3Title: "Установи версию", step3Text: "Команда скачает клиент, библиотеки, ассеты и нужную этой версии Java.",
     step4Title: "Запускайся", step4Text: "Игра стартует одной командой; никнейм, Ely.by, Fabric и память — флагами rml run.",
-    configTitle: "paths.json после rml init",
+    configContext: "после rml init",
     commandsTitle: "Все команды", readDocs: "Читать",
     cmdInstall: "Готовые бинари Windows/Linux, требования к Java и сборка из исходников.",
     cmdInit: "Первый запуск: paths.json и каталоги assets, libs, versions, auth, runtime.",
@@ -57,13 +57,13 @@ const translations = {
     rmlCardDesc: "The Minecraft CLI launcher: pre-built binaries for Windows and Linux, source code and documentation.",
     rmlibCardDesc: "The Rust library with the launcher logic that rml itself is built on. For Linux: librmlib.so and the header file.",
     downloadRmlib: "Download rmlib", repoLink: "Repository", allReleases: "All releases",
-    docsEyebrow: "RML / DOCUMENTATION", docsTitle: "Quick start & documentation", docsLead: "From installation to launching with mods — following the official RML documentation.",
-    openDocs: "Full documentation", copyBtn: "Copy", copyDone: "Copied ✓",
+    docsEyebrow: "RML / DOCUMENTATION", docsTitle: "Quick start & documentation", docsLead: "Run the commands one at a time in your terminal. The last line is a separate example for launching with Fabric.",
+    openDocs: "Full documentation", copyBtn: "Copy", copyDone: "Copied ✓", copyFailed: "Copy failed",
     step1Title: "Download the binary", step1Text: "Pre-built binaries for Windows and Linux are in Releases; macOS builds from source. A JRE/JDK is required.",
     step2Title: "Initialize", step2Text: "rml init creates paths.json and the ~/rml directories — assets, libs, versions, auth and runtime.",
     step3Title: "Install a version", step3Text: "The command downloads the client, libraries, assets and the Java this version needs.",
     step4Title: "Launch", step4Text: "The game starts with one command; username, Ely.by, Fabric and memory are all rml run flags.",
-    configTitle: "paths.json after rml init",
+    configContext: "after rml init",
     commandsTitle: "All commands", readDocs: "Read",
     cmdInstall: "Pre-built Windows/Linux binaries, Java requirements and building from source.",
     cmdInit: "First launch: paths.json and the assets, libs, versions, auth, runtime directories.",
@@ -240,23 +240,34 @@ onScroll();
 
 /* copy buttons */
 document.querySelectorAll("[data-copy]").forEach((button) => {
+  let resetTimer;
   button.addEventListener("click", async () => {
     const target = document.querySelector(button.dataset.copy);
     if (!target) return;
-    const text = target.innerText.trim();
+    // The typewriter may still be running. Copy the source, not its current frame.
+    const commands = target.querySelectorAll(".cmd");
+    const text = commands.length
+      ? Array.from(commands, (cmd) => cmd.dataset.text).join("\n")
+      : target.textContent.trim();
+    let copied = false;
     try {
       await navigator.clipboard.writeText(text);
-    } catch (e) {
+      copied = true;
+    } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
+      ta.readOnly = true;
+      ta.style.position = "fixed";
       document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
+      try {
+        ta.select();
+        copied = document.execCommand("copy");
+      } catch { /* Clipboard access is blocked. */ }
+      finally { ta.remove(); }
     }
-    const original = translations[currentLang].copyBtn;
-    button.textContent = translations[currentLang].copyDone;
-    setTimeout(() => { button.textContent = original; }, 1600);
+    clearTimeout(resetTimer);
+    button.textContent = translations[currentLang][copied ? "copyDone" : "copyFailed"];
+    resetTimer = setTimeout(() => { button.textContent = translations[currentLang].copyBtn; }, 1600);
   });
 });
 
