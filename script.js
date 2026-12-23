@@ -16,7 +16,7 @@ const translations = {
     rmlCardDesc: "CLI-лаунчер для Minecraft: готовые бинари для Windows и Linux, исходный код и документация.",
     rmlibCardDesc: "Библиотека с логикой лаунчера на Rust — на ней построен сам rml. Для Linux: librmlib.so и заголовочный файл.",
     downloadRmlib: "Скачать rmlib", repoLink: "Репозиторий", allReleases: "Все релизы",
-    docsEyebrow: "RML / ДОКУМЕНТАЦИЯ", docsTitle: "Быстрый старт и документация", docsLead: "Выполняй команды по одной в терминале. Последняя строка — отдельный пример запуска с Fabric.",
+    docsEyebrow: "RML / ДОКУМЕНТАЦИЯ", docsTitle: "Быстрый старт и документация", docsLead: "Выполняй команды по одной в терминале, чтобы подготовить и запустить ванильную версию Minecraft.",
     openDocs: "Вся документация", copyBtn: "Копировать", copyDone: "Скопировано ✓", copyFailed: "Не удалось",
     step1Title: "Скачай бинарь", step1Text: "Готовая сборка для Windows и Linux лежит в Releases; для macOS — сборка из исходников. Нужна JRE/JDK.",
     step2Title: "Инициализируй", step2Text: "rml init создаст paths.json и каталоги ~/rml — assets, libs, versions, auth и runtime.",
@@ -59,7 +59,7 @@ const translations = {
     rmlCardDesc: "The Minecraft CLI launcher: pre-built binaries for Windows and Linux, source code and documentation.",
     rmlibCardDesc: "The Rust library with the launcher logic that rml itself is built on. For Linux: librmlib.so and the header file.",
     downloadRmlib: "Download rmlib", repoLink: "Repository", allReleases: "All releases",
-    docsEyebrow: "RML / DOCUMENTATION", docsTitle: "Quick start & documentation", docsLead: "Run the commands one at a time in your terminal. The last line is a separate example for launching with Fabric.",
+    docsEyebrow: "RML / DOCUMENTATION", docsTitle: "Quick start & documentation", docsLead: "Run the commands one at a time in your terminal to set up and launch vanilla Minecraft.",
     openDocs: "Full documentation", copyBtn: "Copy", copyDone: "Copied ✓", copyFailed: "Copy failed",
     step1Title: "Download the binary", step1Text: "Pre-built binaries for Windows and Linux are in Releases; macOS builds from source. A JRE/JDK is required.",
     step2Title: "Initialize", step2Text: "rml init creates paths.json and the ~/rml directories — assets, libs, versions, auth and runtime.",
@@ -320,6 +320,35 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 /* copy buttons */
+document.querySelectorAll("[data-copy-command]").forEach((button) => {
+  let resetTimer;
+  const copyLabel = "Скопировать команду";
+  button.addEventListener("click", async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyCommand);
+      copied = true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = button.dataset.copyCommand;
+      ta.readOnly = true;
+      ta.style.position = "fixed";
+      document.body.appendChild(ta);
+      try { ta.select(); copied = document.execCommand("copy"); }
+      catch { copied = false; }
+      finally { ta.remove(); }
+    }
+    clearTimeout(resetTimer);
+    button.classList.toggle("is-copied", copied);
+    button.classList.toggle("is-error", !copied);
+    button.setAttribute("aria-label", copied ? "Команда скопирована" : "Не удалось скопировать команду");
+    resetTimer = setTimeout(() => {
+      button.classList.remove("is-copied", "is-error");
+      button.setAttribute("aria-label", copyLabel);
+    }, 1600);
+  });
+});
+
 document.querySelectorAll("[data-copy]").forEach((button) => {
   let resetTimer;
   button.addEventListener("click", async () => {
