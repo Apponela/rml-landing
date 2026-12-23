@@ -49,7 +49,8 @@ button, select { font: inherit; }
 }
 .language-select select { appearance: none; outline: 0; }
 .language-select option { background: #121a2d; color: #fff; }
-.language-toggle:not([hidden]) { display: flex; align-items: center; gap: 9px; }
+.language-toggle:not([hidden]) { display: flex; align-items: center; gap: 9px; width: 148px; white-space: nowrap; }
+.language-current { overflow: hidden; text-overflow: ellipsis; }
 .language-toggle:hover { background: rgba(255,255,255,.09); border-color: rgba(194,205,226,.36); }
 .language-toggle[aria-expanded="true"] { background: #10243a; border-color: rgba(85,184,255,.45); color: #8bdcff; }
 .language-toggle svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -81,7 +82,13 @@ button, select { font: inherit; }
 .chevron { width: 15px; height: 15px; }
 .menu-toggle { display: none; }
 
-.hero { min-height: clamp(760px, 100svh, 1050px); position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-rows: 1fr auto; place-items: center; background: #080d1b url("assets/hero-world.png") center center / cover no-repeat; }
+.hero { min-height: clamp(760px, 100svh, 1050px); position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-rows: 1fr auto; place-items: center; background: #080d1b; }
+.hero-backdrop { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.hero-slide:first-child { background-image: url("../assets/hero-world.png"); }
+.hero-slide { position: absolute; inset: 0; opacity: 0; background-color: #080d1b; background-position: 50% calc(50% + var(--hero-y, 0px)); background-size: cover; background-repeat: no-repeat; transition: opacity 1.6s ease; }
+.hero-slide.is-screenshot::after { content: ""; position: absolute; inset: 0; background: rgba(4, 8, 19, .28); }
+.hero-slide.is-active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4,8,19,.33) 0%, rgba(5,9,21,.10) 35%, rgba(5,10,22,.14) 65%, rgba(4,8,18,.45) 100%), linear-gradient(90deg, rgba(4,8,18,.18), transparent 35%, transparent 65%, rgba(4,8,18,.12)); }
 .hero-vignette {
   position: absolute; inset: auto 0 0; height: 26%; pointer-events: none;
@@ -163,7 +170,8 @@ button, select { font: inherit; }
   .language-menu { top: calc(100% + 14px); }
 }
 @media (max-width: 850px) {
-  .hero { min-height: clamp(720px, 100svh, 1050px); background-position: 53% center; }
+  .hero { min-height: clamp(720px, 100svh, 1050px); }
+  .hero-slide { background-position: 53% calc(50% + var(--hero-y, 0px)); }
   .hero-content { padding-top: 102px; }
   .hero-logo { width: min(200px, 34vw); }
   .hero-title { width: min(500px, 80vw); }
@@ -175,9 +183,10 @@ button, select { font: inherit; }
   .icon-link { width: 22px; }
   .icon-link svg { width: 21px; height: 21px; }
   .language-toggle, .language-select select { width: 108px; padding: 0 8px; font-size: 12px; }
-  .language-toggle:not([hidden]) { gap: 5px; }
+  .language-toggle:not([hidden]) { width: 124px; gap: 5px; }
   .language-toggle svg { width: 15px; height: 15px; }
-  .hero { min-height: clamp(690px, 100svh, 1050px); background-position: 54% center; }
+  .hero { min-height: clamp(690px, 100svh, 1050px); }
+  .hero-slide { background-position: 54% calc(50% + var(--hero-y, 0px)); }
   .hero::before { background: linear-gradient(180deg, rgba(4,8,19,.45), rgba(5,9,21,.13) 40%, rgba(4,8,18,.45)); }
   .hero-content { padding: 92px 16px 24px; }
   .hero-logo { width: min(170px, 42vw); }
@@ -200,7 +209,6 @@ button, select { font: inherit; }
 .site-header { transition: background .3s ease, box-shadow .3s ease; }
 .scroll-progress { will-change: transform; }
 .site-header.scrolled { background: rgba(7, 12, 24, .92); box-shadow: 0 14px 40px rgba(0,0,0,.34); }
-.hero { background-position: 50% calc(50% + var(--hero-y, 0px)); }
 @keyframes fadeUp { from { opacity: 0; translate: 0 18px; } }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
 @keyframes logoIn {
@@ -452,3 +460,12 @@ body { font-weight: 500; }
   .hero { background-position: center; }
   .hero-art::before, .hero-art::after { content: none; }
 }
+
+html:not(.js) [data-reveal] { opacity: 1; translate: none; }
+
+.delay-08 { --d: .08s; }
+.delay-10 { --d: .1s; }
+.delay-12 { --d: .12s; }
+.delay-16 { --d: .16s; }
+.delay-20 { --d: .2s; }
+.delay-30 { --d: .3s; }
