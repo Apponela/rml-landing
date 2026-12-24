@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap');
 
 :root {
   color-scheme: dark;
@@ -99,7 +99,7 @@ button, select { font: inherit; }
 .hero-content { width: min(100%, 1000px); padding: 100px 24px 32px; text-align: center; display: flex; align-items: center; flex-direction: column; position: relative; z-index: 1; }
 .hero-art { position: relative; }
 .hero-logo { display: block; width: min(220px, 32vw); height: auto; filter: drop-shadow(0 0 20px rgba(255,243,196,.38)) drop-shadow(0 9px 14px rgba(0,0,0,.22)); }
-.hero-title { display: block; width: min(520px, 68vw); height: auto; margin-top: 18px; filter: drop-shadow(0 4px 14px rgba(0,0,0,.38)); }
+.hero-title { display: block; width: min(520px, 68vw); height: auto; margin-top: 18px; }
 .hero-subtitle { margin: 27px 0 0; font-weight: 600; font-size: clamp(21px, 2.35vw, 31px); line-height: 1.25; letter-spacing: -.025em; color: #f1f3fa; text-shadow: 0 2px 12px rgba(0,0,0,.38); }
 .hero-buttons { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 54px; }
 .button { min-height: 74px; display: inline-flex; align-items: center; justify-content: center; gap: 15px; padding: 0 34px; border-radius: 15px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
@@ -434,10 +434,7 @@ body { font-weight: 500; }
   transform: translateY(-5px) rotate(-2deg) scale(1.04);
   filter: drop-shadow(0 0 27px rgba(139,220,255,.48)) drop-shadow(0 12px 18px rgba(0,0,0,.28));
 }
-.hero-title:hover {
-  transform: translateY(-3px) scale(1.025);
-  filter: drop-shadow(0 0 18px rgba(85,184,255,.25)) drop-shadow(0 6px 16px rgba(0,0,0,.42));
-}
+.hero-title:hover { transform: translateY(-3px) scale(1.025); }
 .hero-badges .badge { cursor: default; }
 .hero-badges .badge:hover {
   transform: translateY(-4px) scale(1.04);
@@ -572,3 +569,39 @@ html:not(.js) [data-reveal] { opacity: 1; translate: none; }
 .feature-card:nth-child(9):hover .feature-icon svg { animation: iconShake .5s ease-in-out; }
 @media (max-width: 600px) { .content-section > .glints i:nth-child(n+4) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .glints { display: none; } }
+
+/* ---- hero title of blocks, splash and achievements ---- */
+.hero-title { position: relative; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.hero-title-art { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 14px rgba(0,0,0,.38)); }
+.hero-title.is-blocks :is(.hero-title-art, .title-shine) { opacity: 0; }
+.js .hero-title:not(.is-ready) .hero-title-art { animation: titleWait 3s steps(1, jump-end) backwards; }
+@keyframes titleWait { from { opacity: 0; } }
+.title-blocks { position: absolute; max-width: none; pointer-events: none; }
+.title-shine {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url("../assets/title.png") center / 100% 100% no-repeat; mask: url("../assets/title.png") center / 100% 100% no-repeat;
+  background: linear-gradient(105deg, transparent 44%, rgba(255,255,255,.62) 49%, rgba(255,255,255,.62) 51%, transparent 56%) 130% 0 / 260% 100% no-repeat;
+  animation: titleShine 7s ease-in-out 2.4s infinite;
+}
+@keyframes titleShine { 0% { background-position: 130% 0; } 22%, 100% { background-position: -30% 0; } }
+.splash {
+  position: absolute; z-index: 1; left: 90%; top: 25%; width: 38%; pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-16deg); animation: fadeUp .4s var(--ease-out) 1.3s backwards;
+}
+.splash b {
+  display: block; text-align: center; text-wrap: balance; color: #ffe75a; font: 400 clamp(8px, 1.1vw, 13px)/1.5 "Press Start 2P", ui-monospace, monospace;
+  text-shadow: .16em .16em 0 #4a4010; animation: splashPulse .9s ease-in-out infinite alternate;
+}
+@keyframes splashPulse { to { transform: scale(1.07); } }
+.achievements { position: fixed; z-index: 35; top: 86px; right: 24px; display: grid; gap: 10px; pointer-events: none; }
+.achievement {
+  display: flex; align-items: center; gap: 14px; width: min(330px, calc(100vw - 32px)); padding: 13px 16px;
+  border: 3px solid #3b4a68; border-radius: 4px; background: #121a2c; box-shadow: 0 0 0 3px #060a14, 0 16px 34px rgba(0,0,0,.45);
+  animation: achIn .45s var(--ease-out); transition: transform .45s ease-in, opacity .45s ease-in;
+}
+.achievement.is-leaving { transform: translateX(115%); opacity: 0; }
+@keyframes achIn { from { transform: translateX(115%); } }
+.achievement p { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.achievement strong { display: block; color: #ffe75a; font-size: 13px; }
+@media (max-width: 600px) { .achievements { top: 76px; right: 16px; } .splash { left: 85%; top: 21%; width: 28%; } }
+@media (prefers-reduced-motion: reduce) { .title-shine { display: none; } .hero-title:hover { transform: none; } }

@@ -38,6 +38,7 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero-world.png">
   <link rel="stylesheet" href="css/styles.css">
@@ -98,7 +99,11 @@
         <div class="hero-art">
           <img class="hero-logo" src="assets/logo.svg" width="498" height="266" alt="RML">
         </div>
-        <img class="hero-title" src="assets/title.png" width="1024" height="293" alt="Rust Minecraft Launcher">
+        <div class="hero-title" id="hero-name">
+          <img class="hero-title-art" src="assets/title.png" width="1024" height="293" alt="Rust Minecraft Launcher">
+          <span class="title-shine" aria-hidden="true"></span>
+          <span class="splash" aria-hidden="true"><b></b></span>
+        </div>
         <div class="hero-badges" aria-hidden="true">
           <span class="badge" id="release-version">v0.17.0</span>
           <span class="badge">Windows / Linux</span>
@@ -365,6 +370,8 @@
   <script src="js/hero-carousel.js" defer></script>
   <script src="js/tui-terminal.js" defer></script>
   <script src="js/sparks.js" defer></script>
+  <script src="js/achievements.js" defer></script>
+  <script src="js/hero-title.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

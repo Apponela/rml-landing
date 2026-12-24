@@ -2,6 +2,9 @@
 (function () {
 const translations = {
   uk: {
+    splashes: ["100% Rust!", "Без Electron!", "Тепер із TUI!", "Живе в терміналі!", "rml run — і в шахту!", "Fabric і NeoForge!", "Моди без браузера!", "Кріпери не входять!", "Java поставиться сама!", "Копай глибше!", "Відкритий код!", "Клікни ще раз!"],
+    achGot: "Досягнення отримано!", achCopy: "Перша команда в кишені", achSmash: "Ламати — не будувати",
+    achTour: "Оглянуто всі екрани TUI", achSecret: "Секретне слово знайдено",
     quickStart:"швидкий старт",cmdNameInstall:"Встановлення",chooseLanguage:"Вибрати мову",openMenu:"Відкрити меню",closeMenu:"Закрити меню",navHome:"Головна",navFeatures:"Можливості",navDownload:"Завантаження",navDocs:"Документація",navDevelopment:"Розробка",
     heroSubtitle:"Універсальний лаунчер для Minecraft",downloadRml:"Завантажити RML",featuresEyebrow:"RML / МОЖЛИВОСТІ",featuresTitle:"Усе необхідне для запуску Minecraft",featuresLead: "Один лаунчер у терміналі — збірки, модлоадери, облікові записи й моди без зайвого.",
     feat1Title:"Гра та модлоадери",feat1Text:"Vanilla, Fabric і NeoForge: встановлення та запуск однією командою.",feat2Title:"Облікові записи й профілі",feat2Text: "Microsoft через device code і Ely.by; збережений профіль вибирається прапорцем --profile або в TUI.",feat3Title:"Modrinth із CLI",feat3Text:"Пошук і встановлення модів, модпаків, шейдерів і датапаків — прямо з термінала.",feat4Title:"Ресурси під контролем",feat4Text: "Моди, ресурс-паки й шейдери: список, enable/disable, оновлення модів і lock-знімки хешів.",feat5Title:"Java добирається автоматично",feat5Text:"Потрібна версія Java встановлюється разом із грою, усі середовища виконання видно в одному списку.",feat6Title:"Легкий і відкритий",feat6Text: "CLI і TUI на Rust на основі бібліотеки rmlib, ліцензія MIT, розробка — на GitHub.",
@@ -42,6 +45,9 @@ const translations = {
     cmdClean: "Видалення спільних файлів, які не потрібні жодній версії чи збірці."
   },
   ru: {
+    splashes: ["100% Rust!", "Без Electron!", "Теперь с TUI!", "Живёт в терминале!", "rml run — и в шахту!", "Fabric и NeoForge!", "Моды без браузера!", "Криперы не входят!", "Java поставится сама!", "Копай глубже!", "Открытый код!", "Кликни ещё раз!"],
+    achGot: "Достижение получено!", achCopy: "Первая команда в кармане", achSmash: "Ломать — не строить",
+    achTour: "Осмотрены все экраны TUI", achSecret: "Секретное слово найдено",
     quickStart: "быстрый старт", cmdNameInstall: "Установка", chooseLanguage: "Выбрать язык", openMenu: "Открыть меню", closeMenu: "Закрыть меню",
     navHome: "Главная", navFeatures: "Возможности", navDownload: "Скачать", navDocs: "Документация", navDevelopment: "Разработка",
     heroSubtitle: "Универсальный лаунчер для Minecraft", downloadRml: "Скачать RML",
@@ -115,6 +121,9 @@ const translations = {
     cmdClean: "Удаление общих файлов, которые не нужны ни одной версии и сборке."
   },
   en: {
+    splashes: ["100% Rust!", "No Electron!", "Now with a TUI!", "Lives in a terminal!", "rml run and go mine!", "Fabric and NeoForge!", "Mods, no browser!", "Creepers not included!", "Java installs itself!", "Dig deeper!", "Open source!", "Click me again!"],
+    achGot: "Achievement get!", achCopy: "First command in your pocket", achSmash: "Breaking is easier than building",
+    achTour: "Toured every TUI screen", achSecret: "Found the secret word",
     quickStart: "quick start", cmdNameInstall: "Installation", chooseLanguage: "Choose language", openMenu: "Open menu", closeMenu: "Close menu",
     navHome: "Home", navFeatures: "Features", navDownload: "Download", navDocs: "Documentation", navDevelopment: "Development",
     heroSubtitle: "A universal launcher for Minecraft", downloadRml: "Download RML",

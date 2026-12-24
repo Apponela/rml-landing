@@ -21,7 +21,7 @@ document.querySelectorAll("[data-copy-command]").forEach((button) => {
       catch { copied = false; }
       finally { ta.remove(); }
     }
-    if (copied) window.RML.burst?.(button, "green", 12);
+    if (copied) { window.RML.burst?.(button, "green", 12); window.RML.achieve?.("copy"); }
     clearTimeout(resetTimer);
     button.classList.toggle("is-copied", copied);
     button.classList.toggle("is-error", !copied);
@@ -60,7 +60,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       } catch { /* Clipboard access is blocked. */ }
       finally { ta.remove(); }
     }
-    if (copied) window.RML.burst?.(button, "green", 12);
+    if (copied) { window.RML.burst?.(button, "green", 12); window.RML.achieve?.("copy"); }
     clearTimeout(resetTimer);
     const dict = window.RML.translations[window.RML.currentLanguage] || window.RML.translations.en;
     button.textContent = dict[copied ? "copyDone" : "copyFailed"] ?? window.RML.translations.en[copied ? "copyDone" : "copyFailed"];

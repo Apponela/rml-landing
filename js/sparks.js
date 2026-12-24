@@ -118,6 +118,7 @@
     typed = (typed + event.key.toLowerCase()).slice(-3);
     if (typed !== "rml") return;
     typed = "";
+    window.RML.achieve?.("secret");
     add(Array.from({ length: 150 }, () => ({
       x: random(0, window.innerWidth), y: random(-60, -10), vx: random(-30, 30), vy: random(40, 160), fall: random(380, 760),
       age: -random(0, 1.4), life: random(2.4, 3.8), size: random(2, 5), color: COLORS.logo[Math.floor(random(0, 4))]

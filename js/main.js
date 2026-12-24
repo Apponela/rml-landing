@@ -61,6 +61,7 @@ function setLanguage(language) {
   setNavOpen(false);
   window.RML.renderReleaseMetas?.();
   window.RML.renderRepoStats?.();
+  window.RML.renderSplash?.();
   try { localStorage.setItem("rml-lang", currentLang); } catch (e) { /* private mode */ }
 }
 
