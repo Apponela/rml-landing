@@ -87,8 +87,9 @@
     if (!frame) { before = performance.now(); frame = requestAnimationFrame(draw); }
   }
 
-  /* Sparks fly off the edges of an element, or off one point of it. */
+  /* Sparks fly off the edges of an element, or off one point of it. Colours: a name from above or a list. */
   function burst(element, colors = "blue", count = 16, point, force = 1) {
+    const palette = COLORS[colors] || colors;
     const box = element.getBoundingClientRect();
     const middle = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
     add(Array.from({ length: count }, () => {
@@ -96,7 +97,7 @@
       const from = point || { x: middle.x + Math.cos(angle) * box.width * .45, y: middle.y + Math.sin(angle) * box.height * .45 };
       return {
         x: from.x, y: from.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 70, fall: 260,
-        age: 0, life: random(.5, 1.05), size: random(2, 4.4), color: COLORS[colors][Math.floor(random(0, COLORS[colors].length))]
+        age: 0, life: random(.5, 1.05), size: random(2, 4.4), color: palette[Math.floor(random(0, palette.length))]
       };
     }));
   }
@@ -119,11 +120,15 @@
     if (typed !== "rml") return;
     typed = "";
     window.RML.achieve?.("secret");
+    rain();
+  });
+  function rain() {
     add(Array.from({ length: 150 }, () => ({
       x: random(0, window.innerWidth), y: random(-60, -10), vx: random(-30, 30), vy: random(40, 160), fall: random(380, 760),
       age: -random(0, 1.4), life: random(2.4, 3.8), size: random(2, 5), color: COLORS.logo[Math.floor(random(0, 4))]
     })));
-  });
+  }
+  window.RML.rain = rain;
 
   /* ---- light under the pointer on cards ---- */
   if (window.matchMedia("(hover: hover)").matches) {

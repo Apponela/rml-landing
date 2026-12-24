@@ -84,12 +84,14 @@
   }
 
   /* ---- splash ---- */
+  const read = new Set();
   let line = Math.floor(Math.random() * 1000);
   window.RML = window.RML || {};
   window.RML.renderSplash = () => {
     const all = window.RML.translations;
     const lines = (all[window.RML.currentLanguage] || all.en).splashes || all.en.splashes;
     splash.firstElementChild.textContent = lines[line % lines.length];
+    if (read.add(line % lines.length).size === lines.length) window.RML.achieve?.("splashes");
   };
 
   title.addEventListener("click", (event) => {

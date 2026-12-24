@@ -351,6 +351,11 @@
     </section>
   </main>
 
+  <div class="ground" id="ground" aria-hidden="true">
+    <p data-i18n="groundHint"></p>
+    <canvas></canvas>
+  </div>
+
   <footer class="site-footer">
     <p class="footer-notice">
       <strong data-i18n="noticeTitle"></strong>
@@ -361,9 +366,19 @@
       <a href="https://github.com/musdev13/rml" target="_blank" rel="noreferrer">GitHub</a>
       <a href="https://github.com/musdev13/rml/releases/latest" target="_blank" rel="noreferrer" data-i18n="footerReleases"></a>
       <a href="https://musdev13.github.io/rml/" target="_blank" rel="noreferrer" data-i18n="navDocs"></a>
+      <button id="achievements-open" type="button" aria-haspopup="dialog"><span data-i18n="achTitle"></span> <b id="achievements-count"></b></button>
       <a href="#top" data-i18n="backTop"></a>
     </nav>
   </footer>
+
+  <dialog class="achievements" id="achievements" aria-labelledby="achievements-title">
+    <h2 id="achievements-title" data-i18n="achTitle" tabindex="-1" autofocus></h2>
+    <ul></ul>
+    <form method="dialog">
+      <button class="copy-btn" id="achievements-reset" type="button" data-i18n="achReset"></button>
+      <button class="copy-btn" data-i18n="achClose"></button>
+    </form>
+  </dialog>
   <script src="js/translations.js" defer></script>
   <script src="js/releases.js" defer></script>
   <script src="js/interactions.js" defer></script>
@@ -372,6 +387,7 @@
   <script src="js/sparks.js" defer></script>
   <script src="js/achievements.js" defer></script>
   <script src="js/hero-title.js" defer></script>
+  <script src="js/ground.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

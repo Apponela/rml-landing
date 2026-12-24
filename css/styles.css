@@ -593,7 +593,7 @@ html:not(.js) [data-reveal] { opacity: 1; translate: none; }
   text-shadow: .16em .16em 0 #4a4010; animation: splashPulse .9s ease-in-out infinite alternate;
 }
 @keyframes splashPulse { to { transform: scale(1.07); } }
-.achievements { position: fixed; z-index: 35; top: 86px; right: 24px; display: grid; gap: 10px; pointer-events: none; }
+.toasts { position: fixed; z-index: 35; top: 86px; right: 24px; display: grid; gap: 10px; }
 .achievement {
   display: flex; align-items: center; gap: 14px; width: min(330px, calc(100vw - 32px)); padding: 13px 16px;
   border: 3px solid #3b4a68; border-radius: 4px; background: #121a2c; box-shadow: 0 0 0 3px #060a14, 0 16px 34px rgba(0,0,0,.45);
@@ -601,7 +601,35 @@ html:not(.js) [data-reveal] { opacity: 1; translate: none; }
 }
 .achievement.is-leaving { transform: translateX(115%); opacity: 0; }
 @keyframes achIn { from { transform: translateX(115%); } }
-.achievement p { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.achievement { color: var(--ink); text-align: left; cursor: pointer; }
+.achievement span { font-size: 14px; font-weight: 600; line-height: 1.45; }
 .achievement strong { display: block; color: #ffe75a; font-size: 13px; }
-@media (max-width: 600px) { .achievements { top: 76px; right: 16px; } .splash { left: 85%; top: 21%; width: 28%; } }
+@media (max-width: 600px) { .toasts { top: 76px; right: 16px; } .splash { left: 85%; top: 21%; width: 28%; } }
 @media (prefers-reduced-motion: reduce) { .title-shine { display: none; } .hero-title:hover { transform: none; } }
+
+.achievements {
+  width: min(720px, calc(100vw - 32px)); max-height: min(860px, calc(100dvh - 32px)); padding: 26px 28px; overflow-y: auto; overscroll-behavior: contain;
+  border: 3px solid #3b4a68; border-radius: 6px; background: #0b1120; color: var(--ink); box-shadow: 0 0 0 3px #060a14, 0 30px 80px rgba(0,0,0,.6);
+}
+.achievements[open] { animation: fadeUp .3s var(--ease-out); }
+.achievements::backdrop { background: rgba(4,7,15,.72); }
+.achievements h2 { margin: 0; outline: 0; font-size: 26px; letter-spacing: -.03em; }
+.achievements ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; padding: 0; list-style: none; }
+.achievements li { display: flex; align-items: center; gap: 13px; padding: 12px 14px; border-radius: 4px; background: rgba(255,255,255,.035); color: #8f9bb3; font-size: 13px; line-height: 1.45; }
+.achievements li strong { display: block; color: #b9c3d6; font-size: 14px; }
+.achievements li img { flex: none; filter: grayscale(1) brightness(.5); }
+.achievements li.is-got { background: rgba(255,220,120,.09); color: #c3ccdd; }
+.achievements li.is-got strong { color: #ffe75a; }
+.achievements li.is-got img { filter: none; }
+.achievements form { display: flex; justify-content: space-between; gap: 12px; }
+.achievements .copy-btn { min-height: 44px; padding-inline: 18px; }
+#achievements-open { padding: 0; border: 0; background: none; color: #b5c0d3; font: inherit; font-weight: 600; cursor: pointer; transition: color .2s ease; }
+#achievements-open:hover { color: #8bdcff; }
+#achievements-open b { color: #ffe75a; }
+
+/* ---- the ground to dig ---- */
+.ground { position: relative; overflow: hidden; background: linear-gradient(180deg, #080d1a, #0b1429); }
+.ground canvas { display: block; width: 100%; user-select: none; -webkit-tap-highlight-color: transparent; }
+.ground p { margin: 0; padding: 0 20px; text-align: center; color: #8d9ab2; font-size: 14px; font-weight: 600; }
+.ground + .site-footer { border-top: 0; }
+@media (max-width: 600px) { .achievements { padding: 20px 16px; } .achievements ul { grid-template-columns: 1fr; } }
