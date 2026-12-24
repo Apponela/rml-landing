@@ -469,3 +469,55 @@ html:not(.js) [data-reveal] { opacity: 1; translate: none; }
 .delay-16 { --d: .16s; }
 .delay-20 { --d: .2s; }
 .delay-30 { --d: .3s; }
+
+/* ---- TUI: screenshots on a solid panel that gives way under the pointer ---- */
+.tui-section { overflow: clip; background:
+  radial-gradient(58rem 34rem at 50% 58%, rgba(52,160,128,.26), transparent 70%),
+  linear-gradient(180deg, rgb(var(--section-rgb)), #0b1429); }
+.tui-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+.tui-actions .copy-command { margin: 0; min-height: 44px; padding-inline: 16px; font-size: 15px; }
+.tui-actions .text-link { padding: 0; }
+.tui-stage { position: relative; margin: 26px 0 58px; padding: 0 4%; perspective: 1600px; touch-action: pan-y; }
+.tui-panel {
+  position: relative; aspect-ratio: 2056 / 1284; transform-style: preserve-3d;
+  transform: rotateX(9deg) rotateY(-17deg) rotateZ(1.5deg);
+  transition: transform .7s var(--ease-out);
+}
+.tui-stage.is-pressed .tui-panel {
+  transform: translateZ(-14px) rotateX(calc(5deg - var(--y, 0) * 7deg)) rotateY(calc(-9deg + var(--x, 0) * 9deg)) rotateZ(.8deg);
+  transition-duration: .28s;
+}
+/* The body of the panel, in layers behind the screen */
+.tui-panel i { position: absolute; inset: 0; border-radius: 1.5% / 2.4%; background: #24372f; }
+.tui-panel i:nth-child(1) { transform: translateZ(-18px); background: #0c1512; box-shadow: 0 50px 80px 6px rgba(0,0,0,.6); }
+.tui-panel i:nth-child(2) { transform: translateZ(-15px); }
+.tui-panel i:nth-child(3) { transform: translateZ(-12px); }
+.tui-panel i:nth-child(4) { transform: translateZ(-9px); }
+.tui-panel i:nth-child(5) { transform: translateZ(-6px); }
+.tui-panel i:nth-child(6) { transform: translateZ(-3px); background: #4d7a67; }
+.tui-shot { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s ease; }
+.tui-shot.is-active { opacity: 1; }
+.tui-glare {
+  position: absolute; inset: 0; border-radius: 1.5% / 2.4%; pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px rgba(127,227,166,.32);
+  background: linear-gradient(115deg, rgba(200,240,255,.09), transparent 38%);
+}
+.tui-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tui-tab {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; text-align: left; cursor: pointer;
+  border: 1px solid transparent; border-radius: 16px; background: rgba(9,14,29,.68); color: #aab5c9;
+  transition: background .25s ease, border-color .25s ease, transform .28s var(--ease-out);
+}
+.tui-tab strong { color: var(--ink); font-size: 16px; }
+.tui-tab span { font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+.tui-tab:hover { transform: translateY(-3px); background: rgba(13,20,38,.85); }
+.tui-tab[aria-pressed="true"] { border-color: rgba(104,211,145,.55); background: rgba(24,62,50,.5); color: #c3d4cd; }
+.tui-tab[aria-pressed="true"] strong { color: #7fe3a6; }
+@media (max-width: 1000px) { .tui-tabs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .tui-stage { margin: 26px 0 40px; padding: 0 2%; perspective: 800px; }
+  .tui-tabs { gap: 10px; }
+  .tui-tab { padding: 14px; }
+}
+@media (max-width: 1100px) and (min-width: 961px) { .main-nav { gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { .tui-tab:hover { transform: none; } }
