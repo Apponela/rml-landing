@@ -521,3 +521,54 @@ html:not(.js) [data-reveal] { opacity: 1; translate: none; }
 }
 @media (max-width: 1100px) and (min-width: 961px) { .main-nav { gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { .tui-tab:hover { transform: none; } }
+
+/* ---- small pleasures: pixel glints, light on cards, icons that come alive ---- */
+.glints { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.content-section > .section-inner { position: relative; z-index: 1; }
+.hero > .glints { z-index: -1; }
+.glints i {
+  position: absolute; width: 1em; height: 1em; opacity: 0; background: currentColor;
+  box-shadow: 0 -1em, 0 1em, -1em 0, 1em 0, 0 0 3em 1em currentColor;
+  animation: spark 7s ease-in-out infinite;
+}
+.glints.is-away i { animation-play-state: paused; }
+.sparks { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; }
+.hero-logo { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+.has-light { position: relative; isolation: isolate; }
+.has-light::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .3s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(110,195,255,.15), transparent 75%);
+}
+.tui-tab.has-light::before { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(110,235,170,.14), transparent 75%); }
+.has-light:hover::before { opacity: 1; }
+
+/* Each feature icon does what it stands for */
+.feature-icon svg { overflow: visible; }
+.feature-icon svg * { transform-box: fill-box; transform-origin: center; }
+@keyframes iconPlay { 40% { transform: translateX(3px); } 70% { transform: translateX(-1px); } }
+@keyframes iconNod { 30% { transform: translateY(2.5px); } 60% { transform: translateY(-1px); } }
+@keyframes iconSearch { 25% { transform: translate(3px, -2px); } 50% { transform: translate(1px, 3px); } 75% { transform: translate(-3px, 0); } }
+@keyframes iconLift { 45% { transform: translateY(-3px); } }
+@keyframes iconDrop { 45% { transform: translateY(3px); } }
+@keyframes iconSip { 35% { transform: rotate(-14deg); } 65% { transform: rotate(6deg); } }
+@keyframes iconCursor { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes iconPop { 40% { transform: scale(.6); } 75% { transform: scale(1.12); } }
+@keyframes iconRewind { to { transform: rotate(-360deg); } }
+@keyframes iconShake { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+.feature-card:nth-child(1):hover svg .fill { animation: iconPlay .5s ease-out; }
+.feature-card:nth-child(2):hover .feature-icon circle { animation: iconNod .5s ease-out; }
+.feature-card:nth-child(3):hover .feature-icon svg { animation: iconSearch .7s ease-in-out; }
+.feature-card:nth-child(4):hover .feature-icon path:first-child { animation: iconLift .55s ease-out; }
+.feature-card:nth-child(4):hover .feature-icon path:last-child { animation: iconDrop .55s ease-out; }
+.feature-card:nth-child(5):hover .feature-icon svg { animation: iconSip .6s ease-in-out; }
+.feature-card:nth-child(6):hover .feature-icon path:last-child { animation: iconCursor .36s linear 3; }
+.feature-card:nth-child(7):hover .feature-icon svg > * { animation: iconPop .42s ease-out; }
+.feature-card:nth-child(7):hover .feature-icon svg > :nth-child(2) { animation-delay: .07s; }
+.feature-card:nth-child(7):hover .feature-icon svg > :nth-child(3) { animation-delay: .14s; }
+.feature-card:nth-child(7):hover .feature-icon svg > :nth-child(4) { animation-delay: .21s; }
+.feature-card:nth-child(8):hover .feature-icon svg { animation: iconRewind .8s var(--ease-out); }
+.feature-card:nth-child(9):hover .feature-icon svg { animation: iconShake .5s ease-in-out; }
+@media (max-width: 600px) { .content-section > .glints i:nth-child(n+4) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .glints { display: none; } }
