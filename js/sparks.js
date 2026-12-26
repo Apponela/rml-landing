@@ -13,7 +13,8 @@
   const PLACES = {
     ".hero": [[9, 30, "#84eaff", 4], [17, 66, "#ffdc78", 3], [27, 21, "#ffdc78", 3], [74, 25, "#84eaff", 3], [84, 58, "#ffdc78", 4], [92, 34, "#84eaff", 3], [79, 80, "#84eaff", 3]],
     ".features-section": [[3, 22, "#84eaff", 3], [95, 9, "#ffdc78", 4], [78, 14, "#84eaff", 3], [97, 62, "#84eaff", 3], [2, 78, "#ffdc78", 3]],
-    ".tui-section": [[72, 13, "#9af0c4", 4], [90, 25, "#84eaff", 3], [4, 48, "#9af0c4", 3], [96, 66, "#9af0c4", 4], [3, 83, "#84eaff", 3]],
+    ".gui-section": [[72, 13, "#84eaff", 4], [90, 25, "#ffdc78", 3], [4, 48, "#84eaff", 3], [96, 66, "#84eaff", 4]],
+    "#tui": [[72, 13, "#9af0c4", 4], [90, 25, "#84eaff", 3], [4, 48, "#9af0c4", 3], [96, 66, "#9af0c4", 4], [3, 83, "#84eaff", 3]],
     ".download-section": [[82, 16, "#ffdc78", 4], [95, 40, "#84eaff", 3], [3, 60, "#84eaff", 3], [70, 25, "#84eaff", 3]],
     ".docs-section": [[60, 4, "#84eaff", 3], [96, 18, "#ffdc78", 3], [2, 36, "#84eaff", 3], [97, 58, "#84eaff", 4], [3, 88, "#ffdc78", 3]]
   };
@@ -109,7 +110,7 @@
     burst(logo, "logo", 44, { x: event.clientX, y: event.clientY }, 2.4);
     if (!still.matches) logo.animate([{ scale: 1 }, { scale: .93 }, { scale: 1.05 }, { scale: 1 }], { duration: 420, easing: "ease-out" });
   });
-  document.querySelectorAll(".button-primary, .dl-link").forEach((button) =>
+  document.querySelectorAll(".button-primary, .dl-link, .dl-variant").forEach((button) =>
     button.addEventListener("click", () => burst(button, "blue", 20)));
 
   /* Typing the name of the launcher anywhere on the page makes it rain. */
@@ -132,7 +133,7 @@
 
   /* ---- light under the pointer on cards ---- */
   if (window.matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".feature-card, .step-card, .command-card, .dl-card, .tui-tab").forEach((card) => {
+    document.querySelectorAll(".feature-card, .step-card, .command-card, .dl-card, .dl-variant, .tui-tab").forEach((card) => {
       card.classList.add("has-light");
       card.addEventListener("pointermove", (event) => {
         const box = card.getBoundingClientRect();

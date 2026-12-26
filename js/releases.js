@@ -20,6 +20,30 @@ function applyAssetLink(linkId, sizeId, asset) {
   const size = document.querySelector(sizeId);
   if (size) size.textContent = `· ${formatSize(asset.size)}`;
 }
+/* The four builds of rml, for the system chosen above them */
+const FALLBACK = "https://github.com/musdev13/rml/releases/download/v0.18.0-0.18.0-0.9.0/";
+let system = /linux|x11/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent) ? "linux" : "windows";
+function renderVariants() {
+  const end = system === "windows" ? ".exe" : "";
+  const assets = releaseState.rml?.assets || [];
+  document.querySelectorAll(".dl-variant").forEach((link) => {
+    const name = `rml-${link.dataset.variant}${end}`;
+    const asset = assets.find((a) => a.name === name);
+    link.href = asset ? asset.browser_download_url : FALLBACK + name;
+    link.querySelector(".dl-ext").textContent = end;
+    link.querySelector(".dl-size").textContent = asset ? formatSize(asset.size) : "";
+  });
+  document.querySelectorAll(".dl-os button").forEach((button) =>
+    button.setAttribute("aria-pressed", String(button.dataset.os === system)));
+  ["windows", "linux"].forEach((os) => {
+    const hint = document.querySelector(`#dl-hint-${os}`);
+    if (hint) hint.hidden = os !== system;
+  });
+}
+document.querySelectorAll(".dl-os button").forEach((button) => button.addEventListener("click", () => {
+  system = button.dataset.os;
+  renderVariants();
+}));
 function renderReleaseMetas() {
   const rml = releaseState.rml;
   if (rml) {
@@ -29,12 +53,8 @@ function renderReleaseMetas() {
     if (heroVersion) heroVersion.textContent = shortVersion(rml.tag_name);
     const meta = document.querySelector("#rml-release-meta");
     if (meta) meta.textContent = `${rml.name} · ${formatReleaseDate(rml.published_at)}`;
-    const btn = document.querySelector("#rml-download-btn");
-    if (btn) btn.href = rml.html_url;
-    const byName = (name) => (rml.assets || []).find((a) => a.name === name);
-    applyAssetLink("#dl-rml-linux", "#dl-rml-linux-size", byName("rml"));
-    applyAssetLink("#dl-rml-windows", "#dl-rml-windows-size", byName("rml.exe"));
   }
+  renderVariants();
   const rmlib = releaseState.rmlib;
   if (rmlib) {
     const version = document.querySelector("#rmlib-version");

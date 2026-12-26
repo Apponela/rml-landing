@@ -73,14 +73,14 @@
 
   /* ---- the simple ones ---- */
   const screens = new Set([0]), commands = new Set();
-  document.querySelectorAll(".tui-tab").forEach((tab, index, tabs) => tab.addEventListener("click", () => {
+  document.querySelectorAll("#tui .tui-tab").forEach((tab, index, tabs) => tab.addEventListener("click", () => {
     if (screens.add(index).size === tabs.length) achieve("tour");
   }));
   window.RML.copied = (command) => {
     achieve("copy");
     if (commands.add(command).size >= 5) achieve("copies");
   };
-  document.querySelectorAll("#download .button, .dl-link").forEach((link) => link.addEventListener("click", () => achieve("download")));
+  document.querySelectorAll("#download .button, .dl-link, .dl-variant").forEach((link) => link.addEventListener("click", () => achieve("download")));
   document.querySelector(".hero-logo").addEventListener("click", () => achieve("logo"));
   document.querySelector("#language-menu").addEventListener("click", (event) => { if (event.target.closest("button")) achieve("language"); });
   if (new Date().getHours() < 5) setTimeout(() => achieve("night"), 4000);

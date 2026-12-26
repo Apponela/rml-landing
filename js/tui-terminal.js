@@ -1,9 +1,7 @@
-/* The TUI screenshots on a solid panel: the side under the pointer gives way. */
-(function () {
-  const stage = document.querySelector("#tui-stage");
-  if (!stage) return;
+/* The screenshots of the window and the TUI on a solid panel: the side under the pointer gives way. */
+document.querySelectorAll(".tui-stage").forEach((stage) => {
   const shots = [...stage.querySelectorAll(".tui-shot")];
-  const tabs = [...document.querySelectorAll(".tui-tab")];
+  const tabs = [...stage.parentElement.querySelectorAll(".tui-tab")];
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   tabs.forEach((tab, index) => tab.addEventListener("click", () => {
@@ -32,4 +30,4 @@
   stage.addEventListener("pointerdown", press);
   stage.addEventListener("pointerleave", release);
   stage.addEventListener("pointercancel", release);
-})();
+});

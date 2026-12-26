@@ -633,3 +633,45 @@ html:not(.js) [data-reveal] { opacity: 1; translate: none; }
 .ground p { margin: 0; padding: 0 20px; text-align: center; color: #8d9ab2; font-size: 14px; font-weight: 600; }
 .ground + .site-footer { border-top: 0; }
 @media (max-width: 600px) { .achievements { padding: 20px 16px; } .achievements ul { grid-template-columns: 1fr; } }
+
+/* ---- the window: the same panel in the blue of the launcher ---- */
+.gui-section { background:
+  radial-gradient(58rem 34rem at 50% 58%, rgba(48,124,214,.28), transparent 70%),
+  linear-gradient(180deg, rgb(var(--section-rgb)), #0b1429); }
+.gui-section .tui-panel { aspect-ratio: 1600 / 1000; transform: rotateX(9deg) rotateY(17deg) rotateZ(-1.5deg); }
+.gui-section .tui-panel i { background: #22314f; }
+.gui-section .tui-panel i:nth-child(1) { background: #0a1122; }
+.gui-section .tui-panel i:nth-child(6) { background: #4a72ab; }
+.gui-section .tui-glare { box-shadow: inset 0 0 0 1.5px rgba(122,190,255,.34); }
+.gui-section .tui-tab[aria-pressed="true"] { border-color: rgba(85,184,255,.55); background: rgba(22,52,92,.55); color: #c2d2e6; }
+.gui-section .tui-tab[aria-pressed="true"] strong { color: #8bd0ff; }
+
+/* ---- the four builds of rml ---- */
+.dl-card-wide { grid-column: 1 / -1; }
+.dl-card-wide .button { max-width: 340px; }
+.dl-os { display: inline-flex; gap: 4px; margin-top: 20px; padding: 4px; border-radius: 14px; background: rgba(4,8,18,.6); }
+.dl-os button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: none; color: #aab5c9; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.dl-os button:hover { color: var(--ink); }
+.dl-os button[aria-pressed="true"] { background: rgba(65,160,230,.24); color: #d6efff; }
+.dl-variants { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+.dl-variant {
+  display: flex; flex-direction: column; gap: 9px; padding: 18px 18px 16px;
+  border: 1px solid rgba(115,190,235,.16); border-radius: 16px; background: rgba(13,21,41,.72); color: #aab5c9;
+  transition: background .25s ease, border-color .25s ease, transform .28s var(--ease-out);
+}
+.dl-variant:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: rgba(115,190,235,.5); background: rgba(20,34,64,.85); }
+.dl-variant.is-best { border-color: rgba(85,184,255,.6); background: rgba(22,60,110,.5); }
+.dl-variant-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.dl-variant strong { color: var(--ink); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 17px; }
+.dl-ext { color: #8494ad; font-weight: 600; }
+.dl-variant em { padding: 3px 9px; border-radius: 999px; background: #55b8ff; color: #06203a; font-size: 12px; font-style: normal; font-weight: 800; }
+.dl-variant-text { flex: 1; font-size: 14px; line-height: 1.55; }
+.dl-variant-foot { display: flex; align-items: center; gap: 10px; color: #8bdcff; font-size: 13px; font-weight: 700; }
+.dl-variant-foot svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dl-parts { display: flex; gap: 5px; margin-right: auto; }
+.dl-parts i { padding: 2px 7px; border-radius: 6px; background: rgba(104,211,145,.16); color: #8fe5b0; font-size: 11.5px; font-style: normal; }
+.dl-parts i.off { background: none; color: #66748c; text-decoration: line-through; }
+.dl-card .dl-hint { margin-top: 14px; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .dl-variants { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .dl-variants { grid-template-columns: 1fr; } .dl-os { display: flex; } .dl-os button { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .dl-variant:hover { transform: none; } }
