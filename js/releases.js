@@ -21,7 +21,7 @@ function applyAssetLink(linkId, sizeId, asset) {
   if (size) size.textContent = `· ${formatSize(asset.size)}`;
 }
 /* The four builds of rml, for the system chosen above them */
-const FALLBACK = "https://github.com/musdev13/rml/releases/download/v0.18.0-0.18.0-0.9.0/";
+const FALLBACK = "https://github.com/musdev13/rml/releases/download/v0.18.1-0.18.0-0.9.0/";
 let system = /linux|x11/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent) ? "linux" : "windows";
 function renderVariants() {
   const end = system === "windows" ? ".exe" : "";
