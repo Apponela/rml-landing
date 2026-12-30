@@ -21,7 +21,7 @@ function applyAssetLink(linkId, sizeId, asset) {
   if (size) size.textContent = `· ${formatSize(asset.size)}`;
 }
 /* The four builds of rml, for the system chosen above them */
-const FALLBACK = "https://github.com/musdev13/rml/releases/download/v0.18.1-0.18.0-0.9.0/";
+const FALLBACK = "https://github.com/musdev13/rml/releases/download/v0.20.1-0.20.0-0.9.0/";
 let system = /linux|x11/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent) ? "linux" : "windows";
 function renderVariants() {
   const end = system === "windows" ? ".exe" : "";
@@ -66,6 +66,15 @@ function renderReleaseMetas() {
     const byName = (name) => (rmlib.assets || []).find((a) => a.name === name);
     applyAssetLink("#dl-rmlib-so", "#dl-rmlib-so-size", byName("librmlib.so"));
     applyAssetLink("#dl-rmlib-h", "#dl-rmlib-h-size", byName("rmlib.h"));
+    // A release without the jar leaves the hardcoded link, version and size
+    const jar = byName("rml-ingame.jar");
+    if (jar) {
+      applyAssetLink("#ingame-download-btn", "#ingame-size", jar);
+      const jarVersion = document.querySelector("#ingame-version");
+      if (jarVersion) jarVersion.textContent = shortVersion(rmlib.tag_name);
+      const jarMeta = document.querySelector("#ingame-release-meta");
+      if (jarMeta) jarMeta.textContent = `${rmlib.name} · ${formatReleaseDate(rmlib.published_at)}`;
+    }
   }
 }
 

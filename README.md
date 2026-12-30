@@ -17,7 +17,7 @@ RML — лаунчер Minecraft на Rust. Им можно пользовать
 
 ## Как пользоваться сайтом
 
-1. Нажми **«Скачать RML»**. В [разделе загрузки](https://apponela.github.io/rml-landing/#download) выбери карточку **`rml`**. Рядом лежит `rmlib`, библиотека для разработчиков.
+1. Нажми **«Скачать RML»**. В [разделе загрузки](https://apponela.github.io/rml-landing/#download) выбери карточку **`rml`**. Рядом лежат `rmlib`, библиотека для разработчиков, и `rml-ingame.jar` — Java-агент игрового меню для других лаунчеров (в самом rml он уже есть).
 2. Выбери **Windows** или **Linux**, затем вариант: `rml-gui` (окно), `rml-tui` (интерфейс в терминале), `rml-cli` (только команды) или `rml-all` (всё сразу). Команды есть в каждом. Для macOS есть [инструкция по сборке](https://musdev13.github.io/rml/pages/getting-started/installation/). Java для игры RML скачает сам.
 3. Открой [«Документацию»](https://apponela.github.io/rml-landing/#docs). Кнопка **«Копировать»** в первом окне копирует примеры команд без символов `$`. Выполняй их по одной: они создадут сборку с Fabric и запустят её.
 4. В разделах [GUI](https://apponela.github.io/rml-landing/#gui) и [TUI](https://apponela.github.io/rml-landing/#tui) показаны экраны `rml gui` и `rml tui`. Панель проседает под курсором; кнопки под ней переключают экраны.
